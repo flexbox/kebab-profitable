@@ -1307,6 +1307,70 @@ export const EVENTS: EventDef[] = [
       },
     ],
   },
+  // A catastrophe of the accountant, after a member whose 2023 balance sheet
+  // carried a €300k error from an online accounting firm: about €80k of
+  // corporate tax on profit never made, enough to close the company. Here
+  // the error is two zeros. Trusting the firm costs the most; a ticket is a
+  // draw; checking every line yourself is sure and costs the day. Measured
+  // with `pnpm sim`, it costs one to five points of win rate.
+  {
+    id: "accountant-balance-sheet",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "Le bilan", en: "The balance sheet" },
+    text: {
+      fr: "Ton cabinet comptable en ligne t'envoie le bilan de l'an dernier, à valider avant ce soir. Ligne « résultat » : 31 400 € de bénéfice. Tu n'as jamais vu 31 400 € de ta vie. Impôt sur les sociétés correspondant : 840 €.",
+      en: "Your online accounting firm sends you last year's balance sheet, to approve by tonight. The “profit” line: €31,400. You have never seen €31,400 in your life. Corporate tax due on it: €840.",
+    },
+    when: { launched: true, minMrr: 40, minCash: 500, minDay: 30 },
+    choices: [
+      {
+        label: { fr: "Valider, c'est leur métier", en: "Approve it, it's their job" },
+        outcomes: [
+          {
+            effect: { cash: -840, moral: -12 },
+            text: {
+              fr: "Tu valides. L'avis d'impôt arrive trois semaines plus tard : 840 € sur un bénéfice qui n'a jamais existé. Ton chargé de compte a changé deux fois depuis. Aucun ne répond.",
+              en: "You approve it. The tax notice arrives three weeks later: €840 on a profit that never existed. Your account manager has changed twice since. Neither answers.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Ouvrir un ticket", en: "Open a ticket" },
+        outcomes: [
+          {
+            p: 0.4,
+            effect: { skipSlots: 1, moral: -3 },
+            text: {
+              fr: "Quatre relances plus tard, un collaborateur répond : une facture de 314 € saisie à 31 400 €. « Bien vu ! » Il corrige. Tu le maudis jusqu'à sa dixième génération.",
+              en: "Four reminders later, someone answers: a €314 invoice entered as €31,400. “Good catch!” He fixes it. You curse him down to his tenth generation.",
+            },
+          },
+          {
+            p: 0.6,
+            effect: { skipSlots: 1, cash: -840, moral: -14 },
+            text: {
+              fr: "« Votre demande a bien été prise en compte. Délai de traitement : 10 jours ouvrés. » Le bilan part ce soir tel quel. 840 € d'impôt sur de l'argent que tu n'as pas.",
+              en: "“Your request has been received. Processing time: 10 working days.” The balance sheet goes out tonight as it is. €840 of tax on money you don't have.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Tout reprendre ligne à ligne", en: "Check every line yourself" },
+        outcomes: [
+          {
+            effect: { skipSlots: 3, moral: -6 },
+            text: {
+              fr: "Tu ressors chaque facture, chaque relevé. À 23 h, tu la trouves : 314 € saisis 31 400 €. Deux zéros de trop, l'impôt et la fermeture de ta boîte avec. Tu envoies la correction au cabinet, en majuscules.",
+              en: "You dig out every invoice, every statement. At 11 pm you find it: €314 entered as €31,400. Two zeros too many, and with them the tax and the end of your company. You send the fix to the firm, in capitals.",
+            },
+          },
+        ],
+      },
+    ],
+  },
 
   // =========================================================================
   // Clichés of the scene
