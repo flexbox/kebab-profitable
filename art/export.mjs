@@ -26,6 +26,13 @@ for (const name of readdirSync(join(out, "sprites"))) {
   }
 }
 
+// The picture of the page that is not there: your building, a light going. A GIF,
+// because its frames do not all last as long.
+// And the same held still, for those who ask for less motion.
+copyFileSync(join(out, "anims", "lost.gif"), join(target, "lost.gif"));
+copyFileSync(join(out, "scenes", "lost_still.png"), join(target, "lost_still.png"));
+files += 2;
+
 // Each sheet, and its atlas: name -> [x, y, width, height] on the sheet.
 let sprites = 0;
 for (const [sheetName, atlasName] of [

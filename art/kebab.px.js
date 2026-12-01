@@ -1843,6 +1843,8 @@ scene("og_win", { w: 200, h: 105, bg: "n" },
 include("intro.px.js")
 // So has the apéro: the bar, and everyone at the table.
 include("bar.px.js")
+// And the page that is not there: your building, with a light going.
+include("lost.px.js")
 
 sheet(
   "sprites",

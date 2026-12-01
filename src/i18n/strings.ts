@@ -572,4 +572,15 @@ export const UI = {
     fr: "Astuce : les touches 1 à 9 choisissent une action, Entrée valide.",
     en: "Tip: keys 1 to 9 pick an action, Enter confirms.",
   },
+  // The page that is not there.
+  lostTitle: { fr: "Cette page a fermé boutique.", en: "This page has shut up shop." },
+  lostBody: {
+    fr: "Le néon a grillé, et l'adresse avec. Il n'y a rien ici, pas même un kebab. En bas de chez toi, par contre, c'est encore ouvert.",
+    en: "The neon has blown, and this address with it. There is nothing here, not even a kebab. Downstairs from your place, though, it is still open.",
+  },
+  lostPicture: {
+    fr: "La façade du kebab, la nuit, sous le studio. Le réverbère devant clignote, et le dernier B de l'enseigne KEBAB grésille.",
+    en: "The kebab shop at night, under the studio. The street lamp in front flickers, and the last B of the KEBAB sign buzzes.",
+  },
+  backToGame: { fr: "Retour au jeu", en: "Back to the game" },
 };

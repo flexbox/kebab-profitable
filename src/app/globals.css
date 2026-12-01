@@ -829,6 +829,65 @@ button {
   padding-inline: 24px;
 }
 
+/* ------------------------------------------------------------------------ */
+/* The page that is not there                                                */
+/* ------------------------------------------------------------------------ */
+
+.brand-link {
+  text-decoration: none;
+}
+
+.lost-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding-block: 24px;
+}
+
+/* Three screen pixels to each of the picture's, never a blurred fraction. */
+.lost-picture img {
+  width: 420px;
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--r-card);
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+.lost-text {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.lost-code {
+  color: var(--color-brand);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.lost-title {
+  font-size: clamp(2rem, 4vw + 1rem, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 760px) {
+  .lost-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    justify-items: center;
+  }
+
+  .lost-picture img {
+    width: 280px;
+  }
+}
+
 .how ol {
   margin: 0;
   padding-inline-start: 22px;
