@@ -1371,6 +1371,173 @@ export const EVENTS: EventDef[] = [
       },
     ],
   },
+  // The CFE that will not be paid, after a founder who in December 2026 set
+  // out to pay the business property tax of a sole trader with no premises:
+  // behind the new facade of the tax site, the interface of 1990; five
+  // clicks to the notice; “This account is not allowed to pay the tax of
+  // this SIREN”, though they are its only head; and an answer, quick, that
+  // paying needs a service called “Pay other taxes”, to request by mail.
+  // Late payment costs 5%. Every way out ends in paying; the question is
+  // how many slots and how much morale it takes.
+  {
+    id: "cfe",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "La CFE", en: "The CFE" },
+    text: {
+      fr: "Avis de cotisation foncière des entreprises : 240 €. Foncière. Ton entreprise tient dans un MacBook, sur la table du salon. À payer avant le 15 décembre.",
+      en: "Business property tax notice (CFE): €240. Property. Your company fits in a MacBook, on the living room table. Due by 15 December.",
+    },
+    when: { minDay: 20, minCash: 260 },
+    choices: [
+      {
+        label: { fr: "Payer en ligne", en: "Pay online" },
+        outcomes: [
+          {
+            effect: {},
+            then: "cfe-portal",
+            text: {
+              fr: "Tu ouvres l'espace professionnel d'impots.gouv.fr. La nouvelle façade est très jolie.",
+              en: "You open the business area of the tax website. The new facade is very nice.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Contester : tu n'as aucun local", en: "Dispute it: you have no premises" },
+        outcomes: [
+          {
+            effect: { skipSlots: 1, moral: -3 },
+            then: "cfe-portal",
+            text: {
+              fr: "Réponse du service : la CFE est due même sans local, sur une base minimum votée par ta commune. Tu retournes sur le site pour payer.",
+              en: "The tax office answers: the CFE is due even without premises, on a minimum base set by your town. You go back to the site to pay.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Laisser passer le 15", en: "Let the 15th go by" },
+        outcomes: [
+          {
+            effect: { cash: -252, moral: -4 },
+            text: {
+              fr: "Le 16 décembre, majoration de 5 % : 252 €. L'avis de relance arrive par courrier, avec un moyen de paiement qui marche du premier coup.",
+              en: "On 16 December, a 5% surcharge: €252. The reminder comes by post, with a way to pay that works the first time.",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cfe-portal",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "La CFE", en: "The CFE" },
+    text: {
+      fr: "Tu cliques sur un lien. La façade disparaît : fond gris, liens bleus soulignés, l'interface de 1990. Cinq clics plus tard, ton avis de CFE. Un bouton « Payer ».",
+      en: "You click a link. The facade vanishes: grey background, underlined blue links, the interface of 1990. Five clicks later, your CFE notice. A “Pay” button.",
+    },
+    choices: [
+      {
+        label: { fr: "Payer", en: "Pay" },
+        outcomes: [
+          {
+            effect: {},
+            then: "cfe-denied",
+            text: {
+              fr: "« Ce compte n'est pas autorisé à payer l'impôt de ce SIREN. »",
+              en: "“This account is not allowed to pay the tax of this SIREN.”",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cfe-denied",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "La CFE", en: "The CFE" },
+    text: {
+      fr: "« Ce compte n'est pas autorisé à payer l'impôt de ce SIREN. » Ton SIREN. Ta micro-entreprise, dont tu es le seul et unique dirigeant.",
+      en: "“This account is not allowed to pay the tax of this SIREN.” Your SIREN. Your sole trader business, of which you are the one and only head.",
+    },
+    choices: [
+      {
+        label: { fr: "Écrire via la messagerie", en: "Write through the inbox" },
+        outcomes: [
+          {
+            effect: { moral: -2 },
+            then: "cfe-reply",
+            text: {
+              fr: "Tu écris : « Je souhaite payer l'impôt que je dois. » Première victoire : ils répondent vite.",
+              en: "You write: “I would like to pay the tax I owe.” First win: they answer fast.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Laisser passer le 15", en: "Let the 15th go by" },
+        outcomes: [
+          {
+            effect: { cash: -252, moral: -6 },
+            text: {
+              fr: "Tu fermes l'onglet. Le 16 décembre, majoration de 5 % : 252 €. Pour un impôt que tu as essayé de payer.",
+              en: "You close the tab. On 16 December, a 5% surcharge: €252. For a tax you tried to pay.",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cfe-reply",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "La CFE", en: "The CFE" },
+    text: {
+      fr: "« Bonjour, pour payer la CFE, vous devez disposer du service \"Payer autres impôts et taxe\". Après consultation de votre dossier, je vous informe que vous n'avez pas demander ce service. Je vous invite donc à formuler cette demande d'adhésion. Le code d'activation vous sera ensuite transmis. »",
+      en: "“Hello, to pay the CFE, you must have the \"Pay other taxes and duty\" service. Having looked at your file, I inform you that you have not requested this service. I therefore invite you to submit this membership request. The activation code will then be sent to you.”",
+    },
+    choices: [
+      {
+        label: { fr: "Demander l'adhésion", en: "Request membership" },
+        outcomes: [
+          {
+            p: 0.5,
+            effect: { skipSlots: 1, cash: -240, moral: -6 },
+            text: {
+              fr: "Le code d'activation arrive par La Poste, le 12 décembre. Tu actives « Payer autres impôts et taxes ». Tu paies tes 240 €. Le site des impôts t'a enfin permis de payer un impôt.",
+              en: "The activation code arrives by post, on 12 December. You activate “Pay other taxes”. You pay your €240. The tax website has at last let you pay a tax.",
+            },
+          },
+          {
+            p: 0.5,
+            effect: { skipSlots: 1, cash: -252, moral: -9 },
+            text: {
+              fr: "Le code d'activation arrive par La Poste, le 17 décembre. Majoration de 5 % pour retard : 252 €. Sur un site qui refusait ton argent.",
+              en: "The activation code arrives by post, on 17 December. A 5% late surcharge: €252. On a site that refused your money.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "« C'est littéralement votre seule fonction »", en: "“It is literally your only job”" },
+        outcomes: [
+          {
+            effect: { skipSlots: 1, moral: -3 },
+            then: "cfe-reply",
+            text: {
+              fr: "Tu écris : « Pourquoi le site des impôts professionnels ne permet pas de payer l'impôt ? C'est littéralement sa seule fonction. » La réponse arrive vite. C'est la même.",
+              en: "You write: “Why doesn't the business tax website let me pay the tax? It is literally its only job.” The answer comes fast. It is the same one.",
+            },
+          },
+        ],
+      },
+    ],
+  },
 
   // =========================================================================
   // Clichés of the scene
