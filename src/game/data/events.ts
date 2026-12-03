@@ -113,6 +113,34 @@ const VOICEBOT_LOOP: EventDef[] = [
   },
 ];
 
+/** The tax office's answer, word for word, every time it is asked. */
+const CFE_REPLY: L = {
+  fr: "« Bonjour, pour payer la CFE, vous devez disposer du service \"Payer autres impôts et taxe\". Après consultation de votre dossier, je vous informe que vous n'avez pas demander ce service. Je vous invite donc à formuler cette demande d'adhésion. Le code d'activation vous sera ensuite transmis. »",
+  en: "“Hello, to pay the CFE, you must have the \"Pay other taxes and duty\" service. Having looked at your file, I inform you that you have not requested this service. I therefore invite you to submit this membership request. The activation code will then be sent to you.”",
+};
+
+const CFE_MEMBERSHIP: EventDef["choices"][number] = {
+  label: { fr: "Demander l'adhésion", en: "Request membership" },
+  outcomes: [
+    {
+      p: 0.5,
+      effect: { skipSlots: 1, cash: -240, moral: -6 },
+      text: {
+        fr: "Le code d'activation arrive par La Poste, le 12 décembre. Tu actives « Payer autres impôts et taxes ». Tu paies tes 240 €. Le site des impôts t'a enfin permis de payer un impôt.",
+        en: "The activation code arrives by post, on 12 December. You activate “Pay other taxes”. You pay your €240. The tax website has at last let you pay a tax.",
+      },
+    },
+    {
+      p: 0.5,
+      effect: { skipSlots: 1, cash: -252, moral: -9 },
+      text: {
+        fr: "Le code d'activation arrive par La Poste, le 17 décembre. Majoration de 5 % pour retard : 252 €. Sur un site qui refusait ton argent.",
+        en: "The activation code arrives by post, on 17 December. A 5% late surcharge: €252. On a site that refused your money.",
+      },
+    },
+  ],
+};
+
 export const EVENTS: EventDef[] = [
   // =========================================================================
   // Cameos
@@ -1497,38 +1525,15 @@ export const EVENTS: EventDef[] = [
     kind: "admin",
     tone: "bad",
     title: { fr: "La CFE", en: "The CFE" },
-    text: {
-      fr: "« Bonjour, pour payer la CFE, vous devez disposer du service \"Payer autres impôts et taxe\". Après consultation de votre dossier, je vous informe que vous n'avez pas demander ce service. Je vous invite donc à formuler cette demande d'adhésion. Le code d'activation vous sera ensuite transmis. »",
-      en: "“Hello, to pay the CFE, you must have the \"Pay other taxes and duty\" service. Having looked at your file, I inform you that you have not requested this service. I therefore invite you to submit this membership request. The activation code will then be sent to you.”",
-    },
+    text: CFE_REPLY,
     choices: [
-      {
-        label: { fr: "Demander l'adhésion", en: "Request membership" },
-        outcomes: [
-          {
-            p: 0.5,
-            effect: { skipSlots: 1, cash: -240, moral: -6 },
-            text: {
-              fr: "Le code d'activation arrive par La Poste, le 12 décembre. Tu actives « Payer autres impôts et taxes ». Tu paies tes 240 €. Le site des impôts t'a enfin permis de payer un impôt.",
-              en: "The activation code arrives by post, on 12 December. You activate “Pay other taxes”. You pay your €240. The tax website has at last let you pay a tax.",
-            },
-          },
-          {
-            p: 0.5,
-            effect: { skipSlots: 1, cash: -252, moral: -9 },
-            text: {
-              fr: "Le code d'activation arrive par La Poste, le 17 décembre. Majoration de 5 % pour retard : 252 €. Sur un site qui refusait ton argent.",
-              en: "The activation code arrives by post, on 17 December. A 5% late surcharge: €252. On a site that refused your money.",
-            },
-          },
-        ],
-      },
+      CFE_MEMBERSHIP,
       {
         label: { fr: "« C'est littéralement votre seule fonction »", en: "“It is literally your only job”" },
         outcomes: [
           {
             effect: { skipSlots: 1, moral: -3 },
-            then: "cfe-reply",
+            then: "cfe-reply-again",
             text: {
               fr: "Tu écris : « Pourquoi le site des impôts professionnels ne permet pas de payer l'impôt ? C'est littéralement sa seule fonction. » La réponse arrive vite. C'est la même.",
               en: "You write: “Why doesn't the business tax website let me pay the tax? It is literally its only job.” The answer comes fast. It is the same one.",
@@ -1537,6 +1542,14 @@ export const EVENTS: EventDef[] = [
         ],
       },
     ],
+  },
+  {
+    id: "cfe-reply-again",
+    kind: "admin",
+    tone: "bad",
+    title: { fr: "La CFE", en: "The CFE" },
+    text: CFE_REPLY,
+    choices: [CFE_MEMBERSHIP],
   },
 
   // =========================================================================
