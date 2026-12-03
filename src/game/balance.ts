@@ -1,5 +1,5 @@
 /**
- * Every tunable number in one place. Change a value, then run `pnpm sim` to
+ * Every tunable number in one place. Change a value, then run `bun sim` to
  * see what it does to win rates and run length for each character.
  */
 export const B = {

@@ -2,7 +2,7 @@
  * Putting the room together.
  *
  * The pixel art itself is written in `art/kebab.px.js` and rendered to PNGs by
- * `pnpm art`: the room in each light, and one sheet of everything that moves.
+ * `bun art`: the room in each light, and one sheet of everything that moves.
  * This file only decides which pieces to place, and where, for a given moment
  * of a run. Nothing is tinted here: each piece was painted in the right light.
  * The one exception is the neon sign, which is light itself: it is see-through,

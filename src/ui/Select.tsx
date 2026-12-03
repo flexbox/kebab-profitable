@@ -11,7 +11,7 @@ import { useLang } from "./lang";
 import { Handle, Portrait } from "./Portrait";
 
 /**
- * The founder Chef points a newcomer to. In `pnpm sim`, the newcomer bot gets
+ * The founder Chef points a newcomer to. In `bun sim`, the newcomer bot gets
  * to the goal fastest with Karl, and his perk shows the hidden numbers: which
  * idea is worth it, and the odds on each card. He teaches while he plays.
  */

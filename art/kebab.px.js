@@ -1,6 +1,6 @@
 // Kebab Profitable: all the pixel art, as code.
 //
-// Rendered with pxl (https://github.com/crsolver/claude-pxl). `pnpm art` builds
+// Rendered with pxl (https://github.com/crsolver/claude-pxl). `bun art` builds
 // this file and copies the PNGs the game uses into public/art.
 //
 // The look is the 16-bit role-playing game: a room seen from three-quarters

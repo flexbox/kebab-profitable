@@ -15,7 +15,7 @@ Every number on screen, and where it comes from.
 | Run 2, day by day | data | the same file: the same seed and founder, the expert bot unchanged |
 | Profitable, day 43 | day 43, MRR €280 | the same file: run 2 wins on day 43 with €280 of MRR |
 | No posts: 9% win | 9% | `scripts/claims.ts`: 2,000 runs (5 founders × 400 seeds) of the expert bot with posting replaced by coding; 9% win |
-| Posting: 96% win | 96% | `scripts/claims.ts`: the same 2,000 runs with the expert bot unchanged; 96% win (`pnpm sim` reports 92–98% per founder) |
+| Posting: 96% win | 96% | `scripts/claims.ts`: the same 2,000 runs with the expert bot unchanged; 96% win (`bun sim` reports 92–98% per founder) |
 
 Run them again:
 

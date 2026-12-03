@@ -1,6 +1,6 @@
 // Kebab Profitable: every sound and every piece of music, as code.
 //
-// Rendered with chirp (https://github.com/uilianks/chirp). `pnpm audio` builds
+// Rendered with chirp (https://github.com/uilianks/chirp). `bun audio` builds
 // this file and copies what the game plays into public/audio.
 //
 // The effects are one family: square and triangle waves, a little noise for

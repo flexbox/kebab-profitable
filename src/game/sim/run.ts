@@ -1,8 +1,8 @@
 /**
  * Balance report: plays many runs per character with each scripted player.
  *
- *   pnpm sim            400 runs per cell
- *   pnpm sim 2000       2000 runs per cell
+ *   bun sim            400 runs per cell
+ *   bun sim 2000       2000 runs per cell
  */
 import { CHARACTER_IDS } from "../data/characters";
 import { createRun, step } from "../engine";

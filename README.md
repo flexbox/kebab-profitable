@@ -64,7 +64,7 @@ with indiehackers.com.
   the sound, and in the room the founder spins twice and throws a fist in the
   air, beaming, for two seconds.
 - A run is short: a good player is kebab profitable in about 40 days, some
-  180 clicks. `pnpm sim` prints the current figures.
+  180 clicks. `bun sim` prints the current figures.
 - Everyone plays the same seeded run each day, so two runs of the same day
   compare decisions, not luck. The luck is the same for everyone playing the same
   founder: who drops by overnight, and which guest walks on at a milestone,
@@ -77,13 +77,16 @@ with indiehackers.com.
 ## Run it
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm test       # rules engine tests
-pnpm sim        # balance report: win rates per character
-pnpm art        # redraw the pixel art (see below)
-pnpm audio      # re-render the sounds and the music (see below)
+bun install
+bun dev         # http://localhost:3000
+bun run test    # rules engine tests (vitest; plain `bun test` runs Bun's own runner)
+bun sim         # balance report: win rates per character
+bun art         # redraw the pixel art (see below)
+bun audio       # re-render the sounds and the music (see below)
 ```
+
+The project uses [Bun](https://bun.sh) as its package manager (`bun.lock`).
+Next.js itself still runs on Node.
 
 ## The pixel art
 
@@ -117,7 +120,7 @@ To change the art, clone the tool once, edit the file and rebuild:
 
 ```bash
 git clone https://github.com/crsolver/claude-pxl.git .claude/skills/pxl-pixel-art
-pnpm art
+bun art
 ```
 
 The finish follows the conventions of the Neo Geo's artists, and the art file
@@ -162,7 +165,7 @@ needs `ffmpeg` on your path:
 ```bash
 git clone https://github.com/uilianks/chirp.git .claude/skills/chirp
 (cd .claude/skills/chirp && npm install --omit=dev --ignore-scripts)
-pnpm audio
+bun audio
 ```
 
 To hear what you are writing, `node .claude/skills/chirp/bin/chirp.js serve
@@ -268,13 +271,13 @@ made by a script:
 
 ```bash
 vercel integration add stripe
-pnpm stripe:link    # prints NEXT_PUBLIC_KEBAB_LINK=... and NEXT_PUBLIC_FOUNDER_LINK=...
+bun stripe:link    # prints NEXT_PUBLIC_KEBAB_LINK=... and NEXT_PUBLIC_FOUNDER_LINK=...
 ```
 
 Put each address in its variable. While a variable is empty the game does not
 offer that thing, so test links stay in the development environment and only
 live ones go to production. For the live ones, run the script with a live key:
-`STRIPE_SECRET_KEY=sk_live_... pnpm stripe:link`. After paying, the player
+`STRIPE_SECRET_KEY=sk_live_... bun stripe:link`. After paying, the player
 lands back on the title, where Chef says thank you.
 
 ## Add a card
@@ -282,7 +285,7 @@ lands back on the title, where Chef says thank you.
 Characters, ideas and events are plain data, with every text in French and
 English. To add an event, copy one in `src/game/data/events.ts`, give it a new
 `id` and describe what happens with `effect` (see `Effect` in
-`src/game/types.ts`). Then run `pnpm test` and `pnpm sim` to check that
+`src/game/types.ts`). Then run `bun run test` and `bun sim` to check that
 nothing broke and the balance holds, and open a pull request.
 
 An urgent card is the same thing with a clock, in `src/game/data/urgent.ts`:

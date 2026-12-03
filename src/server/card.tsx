@@ -13,7 +13,7 @@ import { placeOf } from "./submit";
  * the score written by the server from what the board holds. Nothing on it
  * comes from the link itself, so a link cannot claim a score nobody made.
  *
- * The backgrounds are painted by `pnpm art` into assets/og, one per founder.
+ * The backgrounds are painted by `bun art` into assets/og, one per founder.
  */
 export const CARD_SIZE = { width: 1200, height: 630 };
 

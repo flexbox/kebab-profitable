@@ -1,6 +1,6 @@
 /**
  * Sound. Every effect and every tune is written as code in
- * `audio/kebab.cx.js` and rendered by `pnpm audio`; this file only plays them.
+ * `audio/kebab.cx.js` and rendered by `bun audio`; this file only plays them.
  *
  * The effects are cut from one file. The tunes loop: each file ends with a
  * repeat of its own first second, and the loop runs between two points

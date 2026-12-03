@@ -4,7 +4,7 @@
 //   a kebab, €9, once                        NEXT_PUBLIC_KEBAB_LINK
 //   a founder card of your own, €27, once    NEXT_PUBLIC_FOUNDER_LINK
 //
-//   pnpm stripe:link
+//   bun stripe:link
 //
 // It reads STRIPE_SECRET_KEY from .env.local, unless one is already set in the
 // shell. Run it again and it finds what it made the first time instead of

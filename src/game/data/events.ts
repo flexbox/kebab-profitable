@@ -866,7 +866,7 @@ export const EVENTS: EventDef[] = [
   },
   // A catastrophe: either answer costs dearly. It goes after those who have
   // something to take: a product that earns, and money in the bank. Measured
-  // with `pnpm sim`, it costs a first-timer five to eight points of win rate;
+  // with `bun sim`, it costs a first-timer five to eight points of win rate;
   // dealt to anyone with a launched product, it cost ten to fifteen.
   {
     id: "logo-troll",
@@ -910,7 +910,7 @@ export const EVENTS: EventDef[] = [
   // mistake and opens them again at the same address, so the whole year's
   // adjustment falls due at once. Letting it go costs the most money; calling
   // costs the day, and a struck-off founder may not be allowed to pay in parts.
-  // Measured with `pnpm sim`, it costs a first-timer four to eight points of
+  // Measured with `bun sim`, it costs a first-timer four to eight points of
   // win rate, like the cease and desist.
   {
     id: "urssaf-struck-off",
@@ -1312,7 +1312,7 @@ export const EVENTS: EventDef[] = [
   // corporate tax on profit never made, enough to close the company. Here
   // the error is two zeros. Trusting the firm costs the most; a ticket is a
   // draw; checking every line yourself is sure and costs the day. Measured
-  // with `pnpm sim`, it costs one to five points of win rate.
+  // with `bun sim`, it costs one to five points of win rate.
   {
     id: "accountant-balance-sheet",
     kind: "admin",
