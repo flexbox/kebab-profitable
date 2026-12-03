@@ -1041,4 +1041,69 @@ export const URGENT_CARDS: EventDef[] = [
       },
     ],
   },
+  // A catastrophe of e-invoicing, after the autumn of 2026, when the approved
+  // platforms (PA) that every invoice must now pass through went down one
+  // after another: eleven security incidents since 1 September, among them a
+  // cyberattack on an accounting PA, access suspended "as a precaution", and
+  // over a million invoices said to be for sale. No PA, no invoice; no
+  // invoice, no payment. Switching now costs the afternoon and a setup fee,
+  // and the new platform may be down too; waiting holds the month's revenue.
+  {
+    id: "pa-breach",
+    kind: "urgent",
+    tone: "bad",
+    title: { fr: "Ta plateforme agréée est piratée", en: "Your e-invoicing platform is hacked" },
+    text: {
+      fr: "Facturix, ta plateforme de facturation agréée : « Cyberattaque, accès suspendu par précaution. » Sans plateforme, pas de facture. Sans facture, pas de paiement.",
+      en: "Facturix, your approved e-invoicing platform: “Cyberattack, access suspended as a precaution.” No platform, no invoice. No invoice, no payment.",
+    },
+    when: { launched: true, minMrr: 40, minCash: 120 },
+    urgent: {
+      seconds: 8,
+      missed: [
+        {
+          effect: { customers: -2, moral: -8, flags: { payoutHold: true } },
+          text: {
+            fr: "Une semaine sans facture. Deux clients partent chez un concurrent qui en émet. Le versement du mois attendra le mois prochain.",
+            en: "A week without invoices. Two customers leave for a competitor who can issue them. This month's payout waits until next month.",
+          },
+        },
+      ],
+    },
+    choices: [
+      {
+        label: { fr: "Attendre la reprise", en: "Wait for it to come back" },
+        outcomes: [
+          {
+            effect: { moral: -4, flags: { payoutHold: true } },
+            text: {
+              fr: "« Reprise prévue demain. » Puis après-demain. Le versement de ce mois arrivera avec celui du mois prochain.",
+              en: "“Back tomorrow.” Then the day after. This month's payout will come with next month's.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Changer de plateforme (90 €)", en: "Switch platforms (€90)" },
+        outcomes: [
+          {
+            p: 0.6,
+            effect: { skipSlots: 1, cash: -90, moral: -3 },
+            text: {
+              fr: "Frais de mise en service, réimport des clients, nouveau mandat SEPA. Les factures repartent ce soir.",
+              en: "A setup fee, re-importing customers, a new SEPA mandate. The invoices go out again tonight.",
+            },
+          },
+          {
+            p: 0.4,
+            effect: { skipSlots: 1, cash: -90, moral: -10, flags: { payoutHold: true } },
+            text: {
+              fr: "Le lendemain, la nouvelle affiche « Incident en cours ». Le douzième depuis le 1er septembre. Le versement attendra.",
+              en: "The next day, the new one shows “Ongoing incident”. The twelfth since 1 September. The payout will wait.",
+            },
+          },
+        ],
+      },
+    ],
+  },
 ];
