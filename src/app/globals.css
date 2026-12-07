@@ -338,6 +338,43 @@ button {
   background: var(--color-brand);
 }
 
+/* A band of light sweeps across the kebab now and then, to catch the eye
+   without nagging: one pass, then a long rest. Only for those who accept
+   motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-kebab {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-kebab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 70%
+    );
+    translate: -100% 0;
+    animation: kebab-shimmer 3.2s ease-in-out 1s infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes kebab-shimmer {
+  0% {
+    translate: -100% 0;
+  }
+  35%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
 .btn-small {
   min-height: 36px;
   padding: 6px 12px;
