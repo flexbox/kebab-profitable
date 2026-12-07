@@ -8,8 +8,10 @@ import { UI } from "@/i18n/strings";
 import { submitScore, type Board, type BoardDay } from "@/lib/api";
 import { seedFor } from "@/lib/seed";
 import { KEBAB_LINK } from "@/lib/site";
-import { postOnX, winPath } from "@/lib/share";
+import { postOnX, shareUrl, winPath } from "@/lib/share";
 import { store } from "@/lib/storage";
+import { track } from "@/lib/track";
+import { dareResult, useDare } from "./dare";
 import { useLang } from "./lang";
 import { Leaderboard } from "./Leaderboard";
 import { Portrait } from "./Portrait";
@@ -43,6 +45,14 @@ export function End({
   const canSubmit = won && sent.status !== "done";
   // A lost run cannot enter the board, but the player can see who is on it this week.
   const [today] = useState(() => seedFor(new Date()));
+  // A dared run, on the challenger's day: who was faster.
+  const offered = useDare();
+  const dare = offered?.seed === state.seed ? offered : null;
+  const versus = dare && dareResult(dare, won, outcome.day);
+  const gap = dare ? Math.abs(dare.days - outcome.day) : 0;
+  useEffect(() => {
+    if (versus) track("Dare finished", { result: versus, founder: state.character });
+  }, [versus, state.character]);
 
   // A modal dialog: the page behind is inert, focus moves inside, and it
   // goes back to the page when the dialog closes.
@@ -96,14 +106,18 @@ export function End({
     else setSent({ status: "error", error: result.error });
   }
 
-  // The post carries the rank once the score is on this week's board.
+  // The post carries the rank once the score is on this week's board, and
+  // the challenger's name when a dare was won, so the dare goes on.
   const shareText = !won
     ? UI.shareLost(outcome.day, first)
-    : sent.status === "done" && sent.day === "thisWeek"
-      ? UI.shareRanked(sent.rank, outcome.day, first)
-      : UI.shareWon(outcome.day, first);
-  // A saved win is shared with its own address, and so its own picture.
-  const shareUrl = postOnX(t(shareText), sent.status === "done" ? sent.path : "");
+    : dare && versus === "beat"
+      ? UI.shareBeat(dare.pseudo, gap, outcome.day, first)
+      : sent.status === "done" && sent.day === "thisWeek"
+        ? UI.shareRanked(sent.rank, outcome.day, first)
+        : UI.shareWon(outcome.day, first);
+  // A saved win is shared with its own address, and so its own picture: for
+  // whoever opens it, a dare.
+  const sharePath = sent.status === "done" ? sent.path : "";
   // A win is shared once its score is saved, so the post shows that score. If
   // the board cannot take it (closed, or the run is from another day), the
   // player may still share the game.
@@ -133,6 +147,19 @@ export function End({
             <h1 id="end-title">{t(title)}</h1>
             <p>{t(sub)}</p>
             {!won && <p className="muted">{t(UI.bestMrr(euro(mrrOf(state))))}</p>}
+            {dare && versus && (
+              <p className={versus === "beat" ? "dare-verdict dare-beat" : "dare-verdict"}>
+                {t(
+                  versus === "beat"
+                    ? UI.dareVerdict.beat(dare.pseudo, gap)
+                    : versus === "tie"
+                      ? UI.dareVerdict.tie(dare.pseudo, dare.days)
+                      : versus === "behind"
+                        ? UI.dareVerdict.behind(dare.pseudo, gap)
+                        : UI.dareVerdict.lost(dare.pseudo, dare.days),
+                )}
+              </p>
+            )}
           </div>
         </div>
 
@@ -224,16 +251,12 @@ export function End({
             <p>
               <strong>Chef</strong> {t(shareCall)}
             </p>
-            {/* One filled button: after a saved win, the post. */}
-            <a
-              className={won && !canSubmit ? "btn btn-primary" : "btn"}
-              href={shareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t(UI.share)}
-              <span className="sr-only"> {t(UI.newTab)}</span>
-            </a>
+            <ShareButtons
+              text={t(shareText)}
+              path={sharePath}
+              outcome={outcome.result}
+              primary={won && !canSubmit}
+            />
           </aside>
         )}
 
@@ -249,5 +272,72 @@ export function End({
 
       </>
     </dialog>
+  );
+}
+
+/**
+ * The post on X, and beside it the way to send the same words to one person:
+ * the device's own share sheet (WhatsApp, Messages, LinkedIn…) where there is
+ * one, else the words and the link copied, to paste anywhere.
+ */
+function ShareButtons({
+  text,
+  path,
+  outcome,
+  primary,
+}: {
+  text: string;
+  path: string;
+  outcome: string;
+  /** After a saved win, the post is the one filled button. */
+  primary: boolean;
+}) {
+  const { t } = useLang();
+  const [sheet, setSheet] = useState(false);
+  const [copied, setCopied] = useState(false);
+  // Known only in the browser, after hydration.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSheet(typeof navigator.share === "function");
+  }, []);
+
+  async function send() {
+    const url = shareUrl(path, "link");
+    track("Shared", { channel: sheet ? "sheet" : "copy", outcome });
+    if (sheet) {
+      try {
+        await navigator.share({ text, url });
+      } catch {
+        // Closed without sharing: nothing to do.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setCopied(true);
+    } catch {
+      // No clipboard either: the X button is still there.
+    }
+  }
+
+  return (
+    <div className="share-buttons">
+      <a
+        className={primary ? "btn btn-primary" : "btn"}
+        href={postOnX(text, path)}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => track("Shared", { channel: "x", outcome })}
+      >
+        {t(UI.share)}
+        <span className="sr-only"> {t(UI.newTab)}</span>
+      </a>
+      <button type="button" className="btn" onClick={send}>
+        {t(sheet ? UI.shareSend : UI.shareCopy)}
+      </button>
+      <p className="share-copied" role="status">
+        {copied ? t(UI.shareCopied) : ""}
+      </p>
+    </div>
   );
 }

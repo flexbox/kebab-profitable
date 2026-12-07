@@ -2172,6 +2172,40 @@ button {
   flex: 1 1 140px;
 }
 
+/* The post on X and the link for one friend, side by side, and the word
+   that the link was copied under them. */
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-buttons .share-copied {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.share-buttons .share-copied:empty {
+  display: none;
+}
+
+/* A dared run: who was faster, under the outcome. */
+.dare-verdict {
+  margin-block-start: 6px;
+  font-weight: 600;
+}
+
+.dare-beat {
+  color: var(--color-positive);
+}
+
+/* The score to beat, read by Chef on the title screen. */
+.chef.dare {
+  margin-block-start: 8px;
+  max-width: 60ch;
+}
+
 /* The offer is about the kebab, so it takes the kebab's colour. */
 .end .end-kebab {
   box-shadow: 0 0 0 1px var(--color-brand);

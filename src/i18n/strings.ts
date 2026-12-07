@@ -399,6 +399,48 @@ export const UI = {
     fr: `${days} jours. Puis retour au CDI 💀\n${name} n'a jamais été kebab profitable.\nTu ferais mieux ? 👇`,
     en: `${days} days. Then back to a day job 💀\n${name} never got kebab profitable.\nThink you'd do better? 👇`,
   }),
+  /** A dare won: the post names who was beaten, so the dare goes on. */
+  shareBeat: (pseudo: string, by: number, days: number, name: string): L => ({
+    fr: `J'ai battu ${pseudo} de ${by} jour${by > 1 ? "s" : ""} sur Kebab Profitable 🥙\n${name} rentable en ${days} jours. Sans levée de fonds.\nÀ qui le tour ? 👇`,
+    en: `Beat ${pseudo} by ${by} day${by > 1 ? "s" : ""} on Kebab Profitable 🥙\n${name} profitable in ${days} days. No VC.\nWho's next? 👇`,
+  }),
+  /** Beside the X button: the phone's own share sheet, or a copied link. */
+  shareSend: { fr: "Envoyer à un pote", en: "Send to a friend" },
+  shareCopy: { fr: "Copier le lien", en: "Copy the link" },
+  shareCopied: { fr: "Lien copié. Colle-le à qui tu veux défier.", en: "Link copied. Paste it to whoever you want to dare." },
+
+  /*
+   * A dare: the link of someone's saved win, opened by someone else. Chef
+   * reads them the score on the title screen, and says who won at the end.
+   */
+  dareCall: (pseudo: string, days: number, name: string, date: string): L => ({
+    fr: `${pseudo} a été kebab profitable en ${days} jours avec ${name}, sur la partie du ${date}. Même partie, même chance pour toi. Fais mieux, chef.`,
+    en: `${pseudo} got kebab profitable in ${days} days with ${name}, on the run of ${date}. Same run, same luck for you. Beat it, chef.`,
+  }),
+  /** Under the dare, when its day no longer takes scores. */
+  dareUnranked: {
+    fr: "Cette partie ne compte plus pour le classement : seulement pour l'honneur.",
+    en: "That run no longer counts for the leaderboard: only for honour.",
+  },
+  dareTake: { fr: "Relever le défi", en: "Take the dare" },
+  dareVerdict: {
+    beat: (pseudo: string, by: number): L => ({
+      fr: `Tu bats ${pseudo} de ${by} jour${by > 1 ? "s" : ""}. Dis-le-lui.`,
+      en: `You beat ${pseudo} by ${by} day${by > 1 ? "s" : ""}. Tell them.`,
+    }),
+    tie: (pseudo: string, days: number): L => ({
+      fr: `Égalité avec ${pseudo} : ${days} jours chacun.`,
+      en: `A tie with ${pseudo}: ${days} days each.`,
+    }),
+    behind: (pseudo: string, by: number): L => ({
+      fr: `${pseudo} reste devant, de ${by} jour${by > 1 ? "s" : ""}. Rejoue la même partie.`,
+      en: `${pseudo} stays ahead, by ${by} day${by > 1 ? "s" : ""}. Play the same run again.`,
+    }),
+    lost: (pseudo: string, days: number): L => ({
+      fr: `${pseudo} l'a fait en ${days} jours. Toi, pas encore.`,
+      en: `${pseudo} did it in ${days} days. You, not yet.`,
+    }),
+  },
 
   /**
    * Chef, above the share button at the end of a run. Each list is a deck,

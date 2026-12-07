@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apply, createRun } from "@/game";
 import type { CharacterId, GameState, Move } from "@/game/types";
+import { pseudoKey } from "@/lib/pseudo";
 import { seedFor } from "@/lib/seed";
+import { isChannel } from "@/lib/share";
 import { setMuted as setSoundMuted, sfx } from "@/lib/sound";
 import { store } from "@/lib/storage";
 import { track } from "@/lib/track";
 import { cueOf } from "./cue";
+import { DareProvider, type Dare } from "./dare";
 import { Intro } from "./Intro";
 import { LangProvider } from "./lang";
 import { Play } from "./Play";
@@ -58,8 +61,25 @@ function trackSteps({ state, prev }: Turn, seen: Set<string>) {
   }
 }
 
-function GameInner() {
+/**
+ * A visit from a shared link: count the channel it was sent on, then tidy
+ * the address so a reload or a copied link does not count it again.
+ */
+function arrivedFromShare(dared: boolean) {
+  const url = new URL(window.location.href);
+  const channel = url.searchParams.get("s");
+  if (!isChannel(channel)) return;
+  track("Arrived from share", { channel, dare: dared });
+  url.searchParams.delete("s");
+  window.history.replaceState(null, "", url);
+}
+
+function GameInner({ dare: offered }: { dare: Dare | null }) {
   const [boot, setBoot] = useState<Boot | null>(null);
+  // The dare this page carries, once we know the visitor is not its challenger.
+  const [dare, setDare] = useState<Dare | null>(null);
+  // Whether the next run is the dare's day rather than today's.
+  const [dared, setDared] = useState(false);
   const [view, setView] = useState<View>("title");
   const [turn, setTurn] = useState<Turn | null>(null);
   const [muted, setMuted] = useState(false);
@@ -72,7 +92,13 @@ function GameInner() {
     const seed = seedFor(new Date());
     const isMuted = store.muted();
     setSoundMuted(isMuted);
+    // Someone opening the link of their own win sees the game, not a dare.
+    const own = !!offered && pseudoKey(store.pseudo()) === offered.key;
+    const active = offered && !own ? offered : null;
+    arrivedFromShare(!!active);
+    if (active) track("Dare opened", { founder: active.character, days: active.days });
     /* eslint-disable react-hooks/set-state-in-effect */
+    setDare(active);
     setMuted(isMuted);
     setBoot({
       seed,
@@ -81,7 +107,7 @@ function GameInner() {
       best: store.best(seed),
     });
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [offered]);
 
   useEffect(() => {
     if (!turn) return;
@@ -110,18 +136,19 @@ function GameInner() {
   const start = useCallback(
     (who: CharacterId) => {
       if (!boot) return;
-      const seed = seedFor(new Date());
+      // A dare plays the challenger's day: the same ideas and the same luck.
+      const seed = dared && dare ? dare.seed : seedFor(new Date());
       const attempts = store.addAttempt(seed);
       const coached = store.tips();
       setBoot({ seed, saved: null, attempts, best: store.best(seed) });
       setTips(coached);
       tracked.current = new Set();
       setTurn({ state: createRun(seed, who), prev: null, n: 0 });
-      track("Run started", { founder: who, attempt: attempts, coached });
+      track("Run started", { founder: who, attempt: attempts, coached, dared: seed === dare?.seed });
       setView("play");
       sfx.pick();
     },
-    [boot],
+    [boot, dare, dared],
   );
 
   const resume = useCallback(() => {
@@ -167,19 +194,26 @@ function GameInner() {
 
   const chrome = { muted, toggleMute };
 
+  const playFrom = (asDare: boolean) => {
+    setDared(asDare);
+    setView("intro");
+  };
+
   if (view === "play" && turn) {
     return (
-      <Play
-        turn={turn}
-        play={play}
-        onQuit={quit}
-        onRetry={() => setView("select")}
-        onHome={toTitle}
-        attempts={store.attempts(turn.state.seed)}
-        tips={tips}
-        onHideTips={hideTips}
-        {...chrome}
-      />
+      <DareProvider value={dare}>
+        <Play
+          turn={turn}
+          play={play}
+          onQuit={quit}
+          onRetry={() => setView("select")}
+          onHome={toTitle}
+          attempts={store.attempts(turn.state.seed)}
+          tips={tips}
+          onHideTips={hideTips}
+          {...chrome}
+        />
+      </DareProvider>
     );
   }
   // A new run opens on the intro; trying again after a run goes straight to the roster.
@@ -195,17 +229,20 @@ function GameInner() {
       attempts={boot?.attempts ?? 0}
       best={boot?.best ?? null}
       canResume={!!boot?.saved && !boot.saved.outcome}
-      onPlay={() => setView("intro")}
+      dare={dare}
+      onPlay={() => playFrom(false)}
+      onDare={() => playFrom(true)}
       onResume={resume}
       {...chrome}
     />
   );
 }
 
-export function Game() {
+/** The game. On a shared win's page it carries that win, as a dare. */
+export function Game({ dare = null }: { dare?: Dare | null }) {
   return (
     <LangProvider>
-      <GameInner />
+      <GameInner dare={dare} />
     </LangProvider>
   );
 }

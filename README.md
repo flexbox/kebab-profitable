@@ -116,6 +116,15 @@ The score is read from the leaderboard, never from the link, so a link cannot
 show a score nobody made. The days are in the link so that a better run gets
 a new link: X keeps the picture of a link it has already seen.
 
+Opened by anyone but its author, that link is a dare. Chef reads the score
+on the title screen, and "Relever le défi" plays the same day's run, with the
+same luck. At the end the game says who was faster, and a win posts "J'ai
+battu flexbox de 3 jours", so the dare moves on to the next player. Next to
+the X button, a second button opens the phone's share sheet (WhatsApp,
+LinkedIn, Messages), or copies the words and the link on a computer. Every
+shared link carries `?s=x` or `?s=link`, so the game can count which channel
+brought a player; it removes the parameter on arrival.
+
 To change the art, clone the tool once, edit the file and rebuild:
 
 ```bash
