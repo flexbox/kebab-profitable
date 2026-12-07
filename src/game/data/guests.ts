@@ -101,6 +101,10 @@ export const GUESTS: Record<GuestId, GuestDef> = {
       fr: "Vends avant de construire : trouve trois personnes prêtes à payer avant d'écrire la première ligne de code.",
       en: "Sell before you build: find three people ready to pay before you write the first line of code.",
     },
+    link: {
+      url: "https://www.incubateursolopreneur.fr/rejoindre/david-leuliette?ref=weshipit",
+      label: { fr: "Rejoindre l'Incubateur Solopreneur", en: "Join the Incubateur Solopreneur" },
+    },
   },
   shipmail: {
     name: "Julien Coulaud",
@@ -128,6 +132,10 @@ export const GUESTS: Record<GuestId, GuestDef> = {
     lesson: {
       fr: "Repère les trois choses que tu fais cent fois par jour et mets-les derrière un raccourci. Les secondes gagnées font des heures.",
       en: "Find the three things you do a hundred times a day and put them behind a shortcut. Saved seconds add up to hours.",
+    },
+    link: {
+      url: "https://raycast.com/?via=flexbox",
+      label: { fr: "Installer Raycast", en: "Get Raycast" },
     },
   },
 };
