@@ -408,7 +408,8 @@ export function effectTone(e: Effect): Tone {
     (e.skipSlots ?? 0) * 25 +
     (e.boost ? (e.boost.mult < 1 ? -60 : 60) : 0) +
     (e.flags?.burstMult ? 60 : 0) +
-    (e.flags?.freePivot ? 30 : 0) -
+    (e.flags?.freePivot ? 30 : 0) +
+    (e.flags?.postReach ? 60 : 0) -
     (e.flags?.payoutHold ? 40 : 0);
   return score > 0 ? "good" : score < 0 ? "bad" : "neutral";
 }
@@ -533,6 +534,7 @@ function act(s: GameState, id: ActionId) {
             between(0.6, 1.5, s.seed, "post", ...key) *
             (mods.marketingMult ?? 1) *
             eff *
+            (s.flags.postReach ?? 1) *
             (viral ? B.viralMult : 1),
         ),
       );

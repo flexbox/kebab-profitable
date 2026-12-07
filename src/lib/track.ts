@@ -11,7 +11,9 @@ export type Step =
   | "MVP shipped"
   | "First customer"
   | "Run ended"
-  | "Tips hidden";
+  | "Tips hidden"
+  /** A guest's link under their advice, a referral that helps the game pay. */
+  | "Guest link opened";
 
 export function track(step: Step, props?: Record<string, string | number | boolean>) {
   try {

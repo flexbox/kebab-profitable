@@ -711,6 +711,54 @@ export const EVENTS: EventDef[] = [
       },
     ],
   },
+  {
+    id: "shipmail-newsletter",
+    kind: "cameo",
+    tone: "good",
+    who: "shipmail",
+    title: { fr: "Contourner l'algorithme", en: "Get around the algorithm" },
+    text: {
+      fr: "Ton dernier post a été vu par 3 % de tes abonnés. Julien Coulaud a fait Shipmail pour ça : une newsletter, et chaque post arrive dans une boîte mail au lieu d'un fil.",
+      en: "Your last post reached 3% of your followers. Julien Coulaud made Shipmail for this: a newsletter, so every post lands in an inbox instead of a feed.",
+    },
+    // Once launched, when there is news to send, and out of the way of the
+    // cards that only come before the launch.
+    when: { launched: true },
+    choices: [
+      {
+        label: { fr: "Lancer ta newsletter", en: "Start your newsletter" },
+        outcomes: [
+          {
+            p: 4,
+            effect: { audience: 15, flags: { postReach: 1.5 } },
+            text: {
+              fr: "Premier numéro envoyé. Tes abonnés le lisent pour de vrai, et le transfèrent. Désormais, chaque post porte plus loin.",
+              en: "First issue sent. Your subscribers actually read it, and forward it. From now on, every post goes further.",
+            },
+          },
+          {
+            effect: { skipSlots: 1, energie: -8, moral: -4 },
+            text: {
+              fr: "Tu passes la nuit sur le premier numéro : 2 400 mots, onze sections, un édito. Tu l'envoies à 3 h. Ta mère l'ouvre. Personne d'autre.",
+              en: "You spend the night on the first issue: 2,400 words, eleven sections, an editorial. You send it at 3 a.m. Your mum opens it. Nobody else does.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Faire confiance au fil", en: "Trust the feed" },
+        outcomes: [
+          {
+            effect: {},
+            text: {
+              fr: "Tu republies le même post à une meilleure heure. L'algorithme le montre à 4 % de tes abonnés. Progrès.",
+              en: "You repost the same thing at a better hour. The algorithm shows it to 4% of your followers. Progress.",
+            },
+          },
+        ],
+      },
+    ],
+  },
 
   // =========================================================================
   // French admin

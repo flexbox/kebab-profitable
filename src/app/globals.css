@@ -1473,6 +1473,16 @@ button {
   text-wrap: pretty;
 }
 
+/* Where the advice can be tried: a plain link under it, after a gap. */
+.lesson .lesson-link {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.lesson .lesson-link a::after {
+  content: " ↗";
+}
+
 /* What posting the report does, then that it is done. */
 .report-share {
   color: var(--color-text-secondary);

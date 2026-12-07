@@ -102,6 +102,18 @@ export const GUESTS: Record<GuestId, GuestDef> = {
       en: "Sell before you build: find three people ready to pay before you write the first line of code.",
     },
   },
+  shipmail: {
+    name: "Julien Coulaud",
+    handle: "jcoulaud",
+    lesson: {
+      fr: "Lance ta newsletter avant d'en avoir besoin. Chaque abonné est un lecteur qu'aucun algorithme ne peut te reprendre.",
+      en: "Start your newsletter before you need it. Every subscriber is a reader no algorithm can take back from you.",
+    },
+    link: {
+      url: "https://shipmail.to/go/david20",
+      label: { fr: "Créer ma newsletter sur Shipmail", en: "Start my newsletter on Shipmail" },
+    },
+  },
   ih: {
     name: "Indie Hackers",
     handle: "IndieHackers",

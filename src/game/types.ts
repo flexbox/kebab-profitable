@@ -74,6 +74,11 @@ export interface Flags {
   freePivot: boolean;
   /** This month's Stripe payout is held until next month. */
   payoutHold: boolean;
+  /**
+   * Multiplier on what a post brings in, for the rest of the run: a newsletter
+   * reaches your audience without the algorithm. Absent from older runs.
+   */
+  postReach?: number;
 }
 
 export interface MonthStats {
@@ -361,6 +366,7 @@ export type GuestId =
   | "arvid"
   | "benjamin"
   | "flavie"
+  | "shipmail"
   /** Not people: the community that hosts the apéro, and a tool a member swears by. */
   | "ih"
   | "raycast";
@@ -374,6 +380,11 @@ export interface GuestDef {
    * game's own words. It is drawn from what they are known for, never a quote.
    */
   lesson: L;
+  /**
+   * Where the advice can be tried, shown under it: a product the guest makes.
+   * A referral link, when they have one for the game: a click helps it pay.
+   */
+  link?: { url: string; label: L };
 }
 
 export type EventKind = "cameo" | "admin" | "lille" | "scene" | "urgent" | "apero";

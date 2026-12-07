@@ -388,7 +388,7 @@ describe("rules", () => {
       JSON.stringify([s.cash, s.moral, s.energie, s.audience, s.flags, s.boosts.length, s.project]);
     const paid = new Map<string, number>();
     for (const bot of ["newcomer", "expert"] as const) {
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 60; i++) {
         const who = CHARACTER_IDS[i % CHARACTER_IDS.length];
         const s = createRun(`advice-${i}`, who);
         while (!s.outcome && s.day <= 120) {

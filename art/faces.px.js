@@ -812,6 +812,22 @@ const GUESTS = {
     // A small gold hoop shows through the hair.
     over: [LONG, grid(4, 20, "a\na")],
   },
+  // Julien Coulaud (Shipmail): a black cap, eyes shut with laughing, stubble,
+  // a black T-shirt, on yellow.
+  shipmail: {
+    look: {
+      ...skinOf("#e6a874"), ...hairOf("#3a2c22", "#b4865e"), e: "#3a2a22",
+      ...shirtOf("#26262a"),
+      y: "#1e1e22", V: "#3a3a42", w: "#121214", a: "#1e1e22",
+    },
+    ground: [fade("#f2c40c", "#f8d63a")],
+    eyes: "glad",
+    brows: "soft",
+    mouth: "open",
+    under: [TEE, BEARD],
+    over: [SIDES, CAP],
+    shadow: "KLZyw",
+  },
 }
 
 for (const [who, guest] of Object.entries(GUESTS)) {

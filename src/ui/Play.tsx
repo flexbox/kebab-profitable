@@ -34,6 +34,7 @@ import { monthName } from "@/i18n/format";
 import { UI } from "@/i18n/strings";
 import { postOnX } from "@/lib/share";
 import { sfx } from "@/lib/sound";
+import { track } from "@/lib/track";
 import { Brand, Controls, GiveUp, type ChromeProps } from "./Chrome";
 import { roadmap, suggestAction, suggestIdea } from "./coach";
 import { cueOf } from "./cue";
@@ -691,6 +692,14 @@ function ResultPanel({
           <p>
             <strong>{t(UI.inRealLife)}</strong> {t(who.lesson)}
           </p>
+          {who.link && (
+            <p className="lesson-link">
+              <a href={who.link.url} target="_blank" rel="noopener" onClick={() => track("Guest link opened", { who: ev.who! })}>
+                {t(who.link.label)}
+                <span className="sr-only"> {t(UI.newTab)}</span>
+              </a>
+            </p>
+          )}
         </aside>
       )}
       <div className="panel-actions">
