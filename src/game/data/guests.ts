@@ -104,7 +104,7 @@ export const GUESTS: Record<GuestId, GuestDef> = {
   },
   shipmail: {
     name: "Julien Coulaud",
-    handle: "jcoulaud",
+    handle: "JulienCoulaud",
     lesson: {
       fr: "Lance ta newsletter avant d'en avoir besoin. Chaque abonné est un lecteur qu'aucun algorithme ne peut te reprendre.",
       en: "Start your newsletter before you need it. Every subscriber is a reader no algorithm can take back from you.",
