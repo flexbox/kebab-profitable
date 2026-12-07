@@ -35,11 +35,11 @@ export function dareResult(dare: Dare, won: boolean, days: number): DareResult {
   return days < dare.days ? "beat" : days === dare.days ? "tie" : "behind";
 }
 
-/** The dare's day, as Chef says it: "19 nov." or "19 Nov". */
+/** The dare's day, as Chef says it: "19 novembre" or "19 November". */
 export function dareDate(seed: string, lang: string): string {
   return new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", {
     day: "numeric",
-    month: "short",
+    month: "long",
     timeZone: "UTC",
   }).format(new Date(`${seed}T12:00:00Z`));
 }
