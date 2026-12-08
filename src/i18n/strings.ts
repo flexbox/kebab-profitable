@@ -1,3 +1,4 @@
+import type { Venue } from "@/game/calendar";
 import type { L } from "@/game/types";
 
 /** Interface text. Game content (cards, ideas, events) lives in src/game/data. */
@@ -313,9 +314,9 @@ export const UI = {
   quitTitle: { fr: "Abandonner cette partie ?", en: "Give up this run?" },
   quitBody: { fr: "Elle comptera comme un essai.", en: "It will count as an attempt." },
   keepPlaying: { fr: "Continuer", en: "Keep playing" },
-  aperoIn: (days: number): L => ({
-    fr: days === 0 ? "Apéro ce soir au Charlatan" : `Apéro dans ${days} j`,
-    en: days === 0 ? "Apéro tonight at Le Charlatan" : `Apéro in ${days}d`,
+  aperoIn: (days: number, venue: Venue): L => ({
+    fr: days > 0 ? `Apéro dans ${days} j` : venue === "triplex" ? "Apéro ce soir au Triplex" : "Apéro ce soir au Charlatan",
+    en: days > 0 ? `Apéro in ${days}d` : venue === "triplex" ? "Apéro tonight at Le Triplex" : "Apéro tonight at Le Charlatan",
   }),
   /** On apéro day: the apéro is a real one, and anyone can come. */
   aperoReal: {

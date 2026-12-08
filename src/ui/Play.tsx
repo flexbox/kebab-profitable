@@ -14,6 +14,7 @@ import {
   ACTIONS,
   B,
   MEALS,
+  aperoVenue,
   character,
   churnRate,
   dateOf,
@@ -996,7 +997,7 @@ export function Play({
         <div className="bar-right">
           <span className="when">{t(UI.day(state.day))}</span>
           <span className={rentIn <= 3 ? "chip chip-warn" : "chip"}>{t(UI.rentIn(rentIn))}</span>
-          <span className={aperoIn === 0 ? "chip chip-good" : "chip"}>{t(UI.aperoIn(aperoIn))}</span>
+          <span className={aperoIn === 0 ? "chip chip-good" : "chip"}>{t(UI.aperoIn(aperoIn, aperoVenue(state.day)))}</span>
           <Controls {...chrome} />
           <GiveUp onConfirm={onQuit} onOpenChange={setAsking} />
         </div>

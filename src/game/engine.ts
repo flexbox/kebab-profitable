@@ -7,7 +7,7 @@
  * leaderboard's replay check.
  */
 import { B, efficiency } from "./balance";
-import { dateOf, daysToApero, isAperoDay, SLOT_COUNT } from "./calendar";
+import { aperoVenue, dateOf, daysToApero, isAperoDay, SLOT_COUNT } from "./calendar";
 import { ACTIONS, action } from "./data/actions";
 import { character } from "./data/characters";
 import { CHEF, MILESTONES, type ChefCue } from "./data/chef";
@@ -615,7 +615,7 @@ function act(s: GameState, id: ActionId) {
       s.cash -= B.aperoCost;
       s.stats.aperos++;
       s.moral = clamp(s.moral + 22 * (mods.socialMoralMult ?? 1));
-      log(s, M.apero(), "good");
+      log(s, M.apero(aperoVenue(s.day)), "good");
       const intro =
         mods.aperoIntroSure || rand(s.seed, "intro", ...key) < 0.6;
       if (intro) {
@@ -669,7 +669,8 @@ function eat(s: GameState, id: MealId) {
   else if (id === "welsh") s.stats.welshs++;
   else s.stats.skipped++;
   log(s, M.mealEaten(def.name, def.price), "neutral", -1);
-  chef(s, isAperoDay(s.day) && id === "kebab" ? "apero" : (coaching(s) ?? id));
+  const aperoCue = aperoVenue(s.day) === "triplex" ? "aperoTriplex" : "apero";
+  chef(s, isAperoDay(s.day) && id === "kebab" ? aperoCue : (coaching(s) ?? id));
 
   // Christophe's flaw: the afternoon sometimes goes to a coffee.
   const coffee = character(s.character).mods.coffeeChance;

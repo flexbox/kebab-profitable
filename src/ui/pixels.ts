@@ -100,6 +100,8 @@ export interface Art {
   rooms: Record<RoomName, HTMLImageElement>;
   /** The back room of the bar, on apéro nights. */
   bar: HTMLImageElement;
+  /** Le Triplex, under the roof, the one night the apéro moves. */
+  triplex: HTMLImageElement;
 }
 
 export function image(src: string): Promise<HTMLImageElement> {
@@ -113,15 +115,17 @@ export function image(src: string): Promise<HTMLImageElement> {
 
 let loading: Promise<Art> | null = null;
 
-/** Loads the art once: the sheet, the room in each light, and the bar. */
+/** Loads the art once: the sheet, the room in each light, the bar and Le Triplex. */
 export function loadArt(): Promise<Art> {
   loading ??= Promise.all([
     image("/art/sprites.png"),
     image("/art/bar.png"),
+    image("/art/triplex.png"),
     ...ROOMS.map((name) => image(`/art/room_${name}.png`)),
-  ]).then(([sheet, bar, ...rooms]) => ({
+  ]).then(([sheet, bar, triplex, ...rooms]) => ({
     sheet,
     bar,
+    triplex,
     rooms: Object.fromEntries(ROOMS.map((name, i) => [name, rooms[i]])) as Art["rooms"],
   }));
   return loading;

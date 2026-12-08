@@ -94,8 +94,8 @@ export const ACTIONS: ActionDef[] = [
     id: "apero",
     name: { fr: "Apéro", en: "Apéro" },
     desc: {
-      fr: "L'apéro mensuel des Indie Hackers Lille au Charlatan. Du moral, et peut-être une intro.",
-      en: "The monthly Indie Hackers Lille drinks at Le Charlatan. Morale, and maybe an intro.",
+      fr: "L'apéro mensuel des Indie Hackers Lille. Du moral, et peut-être une intro.",
+      en: "The monthly Indie Hackers Lille drinks. Morale, and maybe an intro.",
     },
     key: "9",
     energie: -4,

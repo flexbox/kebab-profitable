@@ -29,6 +29,7 @@ export type ChefCue =
   | "pivot"
   | "report"
   | "apero"
+  | "aperoTriplex"
   | "lostDay"
   | "win"
   | "loseCash"
@@ -310,6 +311,20 @@ export const CHEF: Record<ChefCue, L[]> = {
     {
       fr: "Le Charlatan ce soir. Demande-leur combien ils gagnent vraiment. Après la deuxième bière, ils disent la vérité.",
       en: "Le Charlatan tonight. Ask them what they really make. After the second beer they tell the truth.",
+    },
+  ],
+  aperoTriplex: [
+    {
+      fr: "Le Triplex ce soir ? Avec des slides ? Moi mon pitch tient sur la broche : neuf euros, chef.",
+      en: "Le Triplex tonight? With slides? My pitch fits on the spit: nine euros, chef.",
+    },
+    {
+      fr: "Ce soir c'est le Triplex, sous les toits. Mange avant : quarante slides, ça creuse.",
+      en: "Le Triplex tonight, up under the roof. Eat first: forty slides make you hungry.",
+    },
+    {
+      fr: "Le Charlatan, c'est cool. Le Triplex, c'est mieux pour les slides. Moi, mes slides, c'est le menu au-dessus du comptoir.",
+      en: "Le Charlatan is cool. Le Triplex is better for slides. My slides are the menu above the counter.",
     },
   ],
   lostDay: [

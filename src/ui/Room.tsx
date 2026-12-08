@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { rand } from "@/game/rng";
 import type { ActionId, GameState } from "@/game/types";
-import { B, eventCard, mrrOf } from "@/game";
+import { aperoVenue, B, eventCard, mrrOf } from "@/game";
 import { APERO, drawBar } from "./bar-pixels";
 import { PixelCanvas } from "./PixelCanvas";
 import {
@@ -240,6 +240,7 @@ export function Room({
   const kebabs = state.stats.kebabs;
   const pates = state.stats.pates;
   const seedNumber = state.day;
+  const venue = aperoVenue(state.day);
 
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D) => {
@@ -261,10 +262,10 @@ export function Room({
         seed: seedNumber,
       };
       if (!art) return;
-      if (bar !== null) drawBar(ctx, art, { who, t: bar, frame, beat, dark });
+      if (bar !== null) drawBar(ctx, art, { who, venue, t: bar, frame, beat, dark });
       else drawRoom(ctx, art, scene);
     },
-    [art, who, time, pose, screen, raining, moral, goal, kebabs, pates, cheering, bar, frame, beat, dark, neon, seedNumber],
+    [art, who, venue, time, pose, screen, raining, moral, goal, kebabs, pates, cheering, bar, frame, beat, dark, neon, seedNumber],
   );
 
   return <PixelCanvas width={ROOM_W} height={ROOM_H} draw={draw} className="room" label={label} />;

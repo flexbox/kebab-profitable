@@ -31,10 +31,23 @@ export function isLastDayOfMonth(day: number): boolean {
   return d.dayOfMonth === d.daysInMonth;
 }
 
-/** The monthly apéro at Le Charlatan is held on the third Thursday. */
+/** The monthly apéro is held on the third Thursday. */
 export function isAperoDay(day: number): boolean {
   const d = dateOf(day);
   return d.weekday === 3 && d.dayOfMonth >= 15 && d.dayOfMonth <= 21;
+}
+
+/** Where the apéro is held: Le Charlatan, except once. */
+export type Venue = "charlatan" | "triplex";
+
+/**
+ * The apéro is at Le Charlatan, but the January one moves to Le Triplex, under
+ * the roof: Le Charlatan is cool, Le Triplex is better for slides. By month,
+ * so the morning after an apéro still knows where it was.
+ */
+export function aperoVenue(day: number): Venue {
+  const d = dateOf(day);
+  return d.year === START_YEAR && d.month === 1 ? "triplex" : "charlatan";
 }
 
 /** Days until the next apéro, 0 if it is today. */

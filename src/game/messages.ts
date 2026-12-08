@@ -1,3 +1,4 @@
+import type { Venue } from "./calendar";
 import type { L, Potential } from "./types";
 
 const plural = (n: number, one: string, many: string) => (n > 1 ? many : one);
@@ -231,10 +232,16 @@ export const M = {
     fr: `Tu abandonnes ${name.fr} sans y laisser ta journée.`,
     en: `You drop ${name.en} without losing your day.`,
   }),
-  apero: (): L => ({
-    fr: "Apéro au Charlatan. Zéro slide, 100 % concret.",
-    en: "Apéro at Le Charlatan. No slides, all substance.",
-  }),
+  apero: (venue: Venue): L =>
+    venue === "triplex"
+      ? {
+          fr: "Apéro au Triplex. Cette fois il y a des slides, et elles sont incroyables.",
+          en: "Apéro at Le Triplex. This time there are slides, and they are incredible.",
+        }
+      : {
+          fr: "Apéro au Charlatan. Zéro slide, 100 % concret.",
+          en: "Apéro at Le Charlatan. No slides, all substance.",
+        },
   introAudience: (gain: number): L => ({
     fr: `On te présente quelqu'un qui parle de toi autour de lui : +${gain} abonnés.`,
     en: `Someone you are introduced to spreads the word: +${gain} followers.`,
