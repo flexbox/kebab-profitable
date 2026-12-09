@@ -1106,4 +1106,75 @@ export const URGENT_CARDS: EventDef[] = [
       },
     ],
   },
+  // The shower leaks, and the banker wants a financial statement before he
+  // lends for the repair. The post is the safe answer; asking Claude for the
+  // statement is the gamble, with three outcomes at a third each.
+  {
+    id: "shower-leak",
+    kind: "urgent",
+    tone: "bad",
+    title: { fr: "Ta douche fuit", en: "Your shower is leaking" },
+    text: {
+      fr: "L'eau passe sous la porte de la salle de bain. Il faut des travaux, et ton banquier veut un bilan financier avant de financer la réparation.",
+      en: "Water is seeping under the bathroom door. It needs work, and your banker wants a financial statement before he lends for the repair.",
+    },
+    when: { minDay: 8, minCash: 150 },
+    urgent: {
+      seconds: 8,
+      missed: [
+        {
+          effect: { cash: -150, moral: -8 },
+          text: {
+            fr: "Tu as laissé couler. Le voisin du dessous sonne : dégât des eaux, 150 € de franchise.",
+            en: "You let it run. The downstairs neighbour rings: water damage, a €150 excess.",
+          },
+        },
+      ],
+    },
+    choices: [
+      {
+        label: { fr: "Faire le bilan avec Claude", en: "Do the statement with Claude" },
+        outcomes: [
+          {
+            p: 1 / 3,
+            tone: "neutral",
+            effect: { cash: -30, moral: 6 },
+            text: {
+              fr: "Dommage, il a halluciné un zéro dans ton chiffre d'affaires. Prêt accepté, dix fois trop gros : te voilà avec une douche en marbre. Et des mensualités en marbre.",
+              en: "Sadly, it hallucinated an extra zero in your revenue. Loan approved, ten times too big: you now own a marble shower. And marble repayments.",
+            },
+          },
+          {
+            p: 1 / 3,
+            effect: { skipSlots: 1, cash: -120, moral: -8 },
+            text: {
+              fr: "Le banquier repère le zéro en trop. Le temps de refaire le bilan, l'eau est passée chez le voisin. Dégât des eaux : 120 € de franchise.",
+              en: "The banker spots the extra zero. By the time you redo the statement, the water has reached the neighbour's. Water damage: a €120 excess.",
+            },
+          },
+          {
+            p: 1 / 3,
+            tone: "good",
+            effect: { skipSlots: 1, cash: -9, moral: 6 },
+            text: {
+              fr: "Un pote indie hacker vient à la rescousse avec sa caisse à outils. Réglé en un après-midi. Ça te coûte un kebab.",
+              en: "An indie hacker friend comes to the rescue with a toolbox. Sorted in one afternoon. It costs you a kebab.",
+            },
+          },
+        ],
+      },
+      {
+        label: { fr: "Faire un post inspirant sur LinkedIn", en: "Write an inspiring LinkedIn post" },
+        outcomes: [
+          {
+            effect: { cash: -40, audience: 6, moral: -2 },
+            text: {
+              fr: "« Ma douche fuit. Voici ce qu'elle m'a appris sur l'entrepreneuriat. » 300 likes, zéro plombier. Tu changes le joint toi-même : 40 €.",
+              en: "“My shower is leaking. Here is what it taught me about entrepreneurship.” 300 likes, zero plumbers. You change the seal yourself: €40.",
+            },
+          },
+        ],
+      },
+    ],
+  },
 ];
