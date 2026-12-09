@@ -347,25 +347,28 @@ const BAR_GRIN = [...gladEyes(0, 1), grid(5, 9, "MxxM\n.MM.")]
   const CROWD = {
     // Facing you, behind the table.
     // A black T-shirt with a small white mark.
-    c1: { view: "f", skin: SKIN.tan, hair: LOCKS.black, cut: "mop", shirt: TOP.black, beard: true, worn: [grid(8, 14, "xx")] },
+    c1: { view: "f", skin: SKIN.tan, hair: LOCKS.black, cut: "mop", shirt: TOP.black, beard: true, worn: [grid(8, 14, "xx")], back: [] },
     // Glasses, and a shirt with its collar open.
     c2: {
       view: "f", skin: SKIN.fair, hair: LOCKS.brown, cut: "swept", shirt: TOP.white,
       worn: [grid(5, 12, "cHHc\n.cc."), rect(5, 7, 4, 1, "s"), px(2, 7, "s"), px(11, 7, "s")],
+      back: [rect(4, 12, 6, 1, "D")],
     },
     // Bald, bearded, in a hoodie with its cords hanging.
-    c3: { view: "f", skin: SKIN.brown, bald: true, shirt: TOP.black, beard: LOCKS.black, worn: [grid(5, 13, "x..x\nx..x")] },
+    c3: { view: "f", skin: SKIN.brown, bald: true, shirt: TOP.black, beard: LOCKS.black, worn: [grid(5, 13, "x..x\nx..x")], back: [grid(3, 12, "cCCCCCCc\n.cCCCCc.")] },
     // Ginger curls and a striped top.
-    c4: { view: "f", skin: SKIN.fair, hair: LOCKS.ginger, cut: "curls", shirt: TOP.sky, worn: [rect(3, 14, 8, 1, "x"), rect(3, 16, 8, 1, "x")] },
+    c4: { view: "f", skin: SKIN.fair, hair: LOCKS.ginger, cut: "curls", shirt: TOP.sky, worn: [rect(3, 14, 8, 1, "x"), rect(3, 16, 8, 1, "x")], back: [rect(1, 14, 12, 1, "x"), rect(1, 16, 12, 1, "x")] },
     // A mustard beanie, and an overshirt open on a white T-shirt.
     c5: {
       view: "f", skin: SKIN.dark, hair: LOCKS.black, shirt: TOP.olive, beard: true, hat: "#d9a441",
       worn: [grid(5, 12, "xxxx\n.xx.\n.xx.\n.xx.\n.xx.\n.xx.\n.xx."), rect(2, 0, 10, 1, "y"), rect(1, 1, 12, 4, "y"), rect(1, 4, 12, 1, "w")],
+      back: [rect(2, 0, 10, 1, "y"), rect(1, 1, 12, 4, "y"), rect(1, 4, 12, 1, "w")],
     },
     // Long fair hair down over the shoulders, and a thin gold chain.
     c6: {
       view: "f", skin: SKIN.light, hair: LOCKS.blond, shirt: TOP.wine,
       worn: [grid(5, 13, "a..a\n.aa."), rect(0, 6, 2, 8, "K"), rect(12, 6, 2, 8, "K"), rect(0, 8, 1, 4, "L"), rect(0, 14, 2, 2, "Z"), rect(12, 14, 2, 2, "Z")],
+      back: [rect(1, 6, 12, 9, "K"), rect(2, 15, 10, 1, "Z"), rect(4, 7, 1, 7, "L"), rect(9, 8, 1, 6, "L")],
     },
     // Their backs to you, in front of it.
     // A pale cap, worn the right way round.
@@ -417,6 +420,13 @@ const BAR_GRIN = [...gladEyes(0, 1), grid(5, 9, "MxxM\n.MM.")]
     ]
     figure(`bar_${id}_0`, { w: 14, h: 19 }, base.k, ...body, ...look.worn)
     figure(`bar_${id}_1`, { w: 17, h: 19 }, base.k, ...body, ...(front ? BAR_GRIN : []), ...BAR_RAISED, ...look.worn)
+    // Those who face you at the bar, seen from behind: the room at Le Triplex faces the stage.
+    if (look.back) {
+      sprite(`_bar_${id}b`, { mx: true }, BACK)
+      const behind = [stamp(`_bar_${id}b`, 0, 1), ...(look.cut ? [grid(0, 1, CUT[look.cut].back)] : [])]
+      figure(`bar_${id}b_0`, { w: 14, h: 19 }, base.k, ...behind, ...look.back)
+      figure(`bar_${id}b_1`, { w: 17, h: 19 }, base.k, ...behind, ...BAR_RAISED, ...look.back)
+    }
   }
 }
 

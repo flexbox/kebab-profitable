@@ -45,62 +45,76 @@ export const APERO = {
 interface Seat {
   x: number;
   y: number;
-  /** Behind the table and facing you, or in front of it with their back to you. */
-  row: "far" | "near";
+  /** Facing you, or with their back to you. */
+  view: "f" | "b";
+  /** Rows are drawn back to front: 0 is the furthest. */
+  row: number;
   /** Someone from the crowd, or the place of one of the four members who are not the founder. */
   who: string | number;
 }
 
-/** The first seat is 34 across, and each takes 18. As in the art file. */
-const seat = (row: Seat["row"]) => (who: Seat["who"], i: number): Seat => ({
-  x: 34 + i * 18,
-  y: row === "far" ? 49 : 88,
-  row,
-  who,
-});
-const SEATS: Seat[] = [
-  ...["c1", "c2", 0, "c3", "c4", 1, "c5", "c6"].map(seat("far")),
-  ...["c7", 2, "c8", "c9", "c10", "c11", 3, "c12"].map(seat("near")),
-];
-/** The order they arrive in: all over the table, not along it. */
-const ORDER = [4, 11, 1, 14, 6, 9, 3, 12, 0, 15, 7, 10, 2, 13, 5, 8];
-const TURN = SEATS.map((_, i) => ORDER.indexOf(i));
+/** A row of eight: the first seat is 34 across, and each takes 18. As in the art files. */
+const row = (n: number, y: number, view: Seat["view"], who: Seat["who"][]): Seat[] =>
+  who.map((w, i) => ({ x: 34 + i * 18, y, view, row: n, who: w }));
 
 /**
  * What changes from one venue to the other: the room, what the screen shows,
- * what is laid over the far row's knees and the near row's backs, and where a
- * glass is put down. The seats, the arrivals and the evening are the same.
+ * who sits where and which way they face, what is laid over each row, where a
+ * glass is put down, and where the founder stands. The arrivals and the
+ * evening are the same.
  */
-const PLACES: Record<
-  Venue,
-  {
-    screen: (frame: number, beat: number) => string;
-    front: readonly [string, number, number];
-    back?: readonly [string, number, number];
-    glass: { far: number; near: number };
-  }
-> = {
-  // The long table hides the far row's knees, and the derby is on.
+interface Place {
+  room: "bar" | "triplex";
+  screen: (frame: number, beat: number) => string;
+  screenAt: readonly [number, number];
+  seats: Seat[];
+  /** Laid over a row once it is drawn: [after row, sprite, x, y]. */
+  over: (readonly [number, string, number, number])[];
+  /** Where a glass that is not in the air is put down, if anywhere. */
+  glass?: (seat: Seat) => readonly [number, number];
+  /** Where the founder stands. */
+  head: readonly [number, number];
+  /** A mic on its stand, at the founder's mouth. */
+  mic?: readonly [number, number];
+  /** Where glass meets glass during the toast: between two neighbours, at the rim. */
+  clinks: (readonly [number, number])[];
+}
+
+const PLACES: Record<Venue, Place> = {
+  // One long table: a row behind it facing you, a row in front with their
+  // backs to you, the founder at its head on the left, and the derby on.
   charlatan: {
+    room: "bar",
     screen: (frame) => `bar_match_${frame % 4}`,
-    front: ["bar_table", 32, 68],
-    glass: { far: 70, near: 81 },
+    screenAt: [71, 7],
+    seats: [
+      ...row(0, 49, "f", ["c1", "c2", 0, "c3", "c4", 1, "c5", "c6"]),
+      ...row(1, 88, "b", ["c7", 2, "c8", "c9", "c10", "c11", 3, "c12"]),
+    ],
+    over: [[0, "bar_table", 32, 68]],
+    glass: (seat) => (seat.row === 0 ? [seat.x + 10, 70] : [seat.x + 2, 81]),
+    head: [11, 74],
+    clinks: [[51, 50], [87, 49], [123, 50], [159, 49], [69, 89], [105, 88], [141, 89]],
   },
-  // Two sofas face to face with a low table between, and a deck that moves
-  // on a slide every few seconds.
+  // A talk: the founder at the mic on the stage at the back, by the screen,
+  // and everyone on two rows of sofas facing them, their backs to you.
   triplex: {
+    room: "triplex",
     screen: (_, beat) => `triplex_slide_${Math.floor(beat / 20) % 4}`,
-    front: ["triplex_front", 28, 62],
-    back: ["triplex_back", 28, 103],
-    glass: { far: 79, near: 81 },
+    screenAt: [105, 14],
+    seats: [
+      ...row(0, 66, "b", ["c1b", "c7", 0, "c2b", "c8", "c3b", 1, "c4b"]),
+      ...row(1, 93, "b", ["c9", "c5b", 2, "c10", "c6b", "c11", 3, "c12"]),
+    ],
+    over: [[0, "triplex_sofa", 28, 80], [1, "triplex_sofa", 28, 107]],
+    head: [76, 35],
+    mic: [85, 44],
+    clinks: [[50, 67], [86, 68], [122, 67], [158, 68], [68, 94], [104, 95], [140, 94]],
   },
 };
-/** Where the founder stands: at the head of the table, on the left. */
-const HEAD = [11, 74] as const;
-/** Where glass meets glass during the toast: between two neighbours, at the rim. */
-const CLINKS = [
-  [51, 50], [87, 49], [123, 50], [159, 49], [69, 89], [105, 88], [141, 89],
-] as const;
+/** The order they arrive in: all over the room, not along a row. */
+const ORDER = [4, 11, 1, 14, 6, 9, 3, 12, 0, 15, 7, 10, 2, 13, 5, 8];
+const TURN = Array.from({ length: 16 }, (_, i) => ORDER.indexOf(i));
 
 export interface BarScene {
   who: CharacterId;
@@ -136,9 +150,10 @@ function arrive(c: Ctx, art: Art, since: number, x: number, feet: number): boole
 export function drawBar(c: Ctx, art: Art, s: BarScene) {
   c.clearRect(0, 0, ROOM_W, ROOM_H);
   const place = PLACES[s.venue];
-  c.drawImage(art[s.venue === "triplex" ? "triplex" : "bar"], 0, 0);
+  const seats = place.seats;
+  c.drawImage(art[place.room], 0, 0);
   // The match goes on, or the slides do, whoever is watching.
-  sprite(c, art, place.screen(s.frame, s.beat), 71, 7);
+  sprite(c, art, place.screen(s.frame, s.beat), ...place.screenAt);
 
   const settled = s.t >= APERO.settled;
   const toasting = s.t >= APERO.toast && s.t < APERO.toast + APERO.raised;
@@ -146,13 +161,13 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
   const posing = s.t >= APERO.flash - 200 && s.t < APERO.flash + APERO.flashed + 150;
   // Once the evening is under way, one of them holds forth at a time.
   const round = Math.floor(s.beat / 14);
-  const speaker = settled && s.beat % 14 < 9 ? (round * 5 + 2) % (SEATS.length + 1) : -1;
+  const speaker = settled && s.beat % 14 < 9 ? (round * 5 + 2) % (seats.length + 1) : -1;
 
   const others = CHARACTER_IDS.filter((id) => id !== s.who);
   const landings: (() => void)[] = [];
-  const glasses: [number, number][] = [];
-  const near: (() => void)[] = [];
-  SEATS.forEach((spot, i) => {
+  const glasses: (readonly [number, number])[] = [];
+  const rows: (() => void)[][] = [[], []];
+  seats.forEach((spot, i) => {
     const since = s.t - APERO.first - TURN[i] * APERO.every;
     const here = since >= APERO.fall + APERO.land;
     if (!here) {
@@ -172,22 +187,23 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
             : 0;
     const name =
       typeof spot.who === "number"
-        ? `bar_${others[spot.who]}_${spot.row === "far" ? "f" : "b"}`
+        ? `bar_${others[spot.who]}_${spot.view}`
         : `bar_${spot.who}`;
     const draw = () => sprite(c, art, `${name}_${up ? 1 : 0}`, spot.x, spot.y - lift);
-    if (spot.row === "far") draw();
-    else near.push(draw);
+    rows[spot.row].push(draw);
     // The glass is on the table whenever it is not in the air.
-    if (!up) glasses.push(spot.row === "far" ? [spot.x + 10, place.glass.far] : [spot.x + 2, place.glass.near]);
+    if (!up && place.glass) glasses.push(place.glass(spot));
   });
 
-  sprite(c, art, ...place.front);
-  for (const [x, y] of glasses) sprite(c, art, "bar_pint", x, y);
-  for (const draw of near) draw();
-  if (place.back) sprite(c, art, ...place.back);
+  rows.forEach((drawn, n) => {
+    for (const draw of drawn) draw();
+    for (const [after, name, ox, oy] of place.over) if (after === n) sprite(c, art, name, ox, oy);
+    // The glasses go on the table once the row behind it is seated.
+    if (n === 0) for (const [gx, gy] of glasses) sprite(c, art, "bar_pint", gx, gy);
+  });
 
-  // The founder, at the head of the table.
-  const [x, y] = HEAD;
+  // The founder: at the head of the table, or at the mic.
+  const [x, y] = place.head;
   const since = s.t - APERO.founder;
   if (since >= APERO.fall + APERO.land) {
     groundShadow(c, x + 8, y + 27, 14);
@@ -205,10 +221,11 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
       sprite(c, art, `${s.who}_arm_lamp`, x, y);
       sprite(c, art, "bar_pint", x + 12, y + 5);
     } else {
-      const talking = speaker === SEATS.length;
+      const talking = speaker === seats.length;
       const blink = settled && s.beat % 24 === 23;
       sprite(c, art, `${s.who}_${blink ? "blink" : "front"}_lamp`, x, y - (talking ? Math.floor(s.beat / 2) % 2 : 0));
     }
+    if (place.mic) sprite(c, art, "triplex_mic", ...place.mic);
   } else landings.push(() => arrive(c, art, since, x, y + 29));
 
   for (const draw of landings) draw();
@@ -216,7 +233,7 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
   if (toasting) {
     // Glass against glass: each clink is big, then small, then gone.
     const step = Math.floor((s.t - APERO.toast) / 140);
-    CLINKS.forEach(([cx, cy], i) => {
+    place.clinks.forEach(([cx, cy], i) => {
       const size = (step + i) % 3;
       if (size === 0) sprite(c, art, "sparkle_0", cx - 1, cy - 1);
       else if (size === 1) sprite(c, art, "sparkle_1", cx, cy);
@@ -224,7 +241,7 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
   }
   if (speaker >= 0) {
     // Mostly talk. Every fourth turn, somebody has an idea, or is told theirs is a good one.
-    const [bx, by] = speaker === SEATS.length ? [x + 13, y - 10] : [SEATS[speaker].x + 12, SEATS[speaker].y - 9];
+    const [bx, by] = speaker === seats.length ? [x + 13, y - 10] : [seats[speaker].x + 12, seats[speaker].y - 9];
     const bubble =
       round % 4 === 3 ? (round % 8 === 3 ? "bubble_idea" : "bubble_heart") : `bubble_talk_${Math.floor(s.beat / 2) % 3}`;
     sprite(c, art, bubble, bx, by - (s.beat % 14 < 2 ? 1 : 0));
