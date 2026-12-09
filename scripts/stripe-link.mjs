@@ -47,6 +47,9 @@ const ITEMS = [
       "Ton portrait en pixel art et ta carte jouable dans Kebab Profitable. Your pixel-art portrait and your playable card in Kebab Profitable.",
     // Enough to start drawing; the rest is asked by the form below.
     fields: [field("nom", "Nom sur la carte / Name on the card", 40, false), field("x", "Compte X", 30, true)],
+    // Straight to the Notion form that asks for the photo, the perk and the
+    // flaw, and files each answer in the founder-card database.
+    redirect: "https://flexbox.notion.site/431f478bcb8c8178b24ad4a924873385",
   },
 ];
 
