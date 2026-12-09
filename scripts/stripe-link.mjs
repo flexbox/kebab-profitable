@@ -45,7 +45,7 @@ const ITEMS = [
     name: "Ta carte de fondateur",
     description:
       "Ton portrait en pixel art et ta carte jouable dans Kebab Profitable. Your pixel-art portrait and your playable card in Kebab Profitable.",
-    // Enough to start drawing; the perk and the flaw are settled by e-mail.
+    // Enough to start drawing; the rest is asked by the form below.
     fields: [field("nom", "Nom sur la carte / Name on the card", 40, false), field("x", "Compte X", 30, true)],
   },
 ];
@@ -93,8 +93,12 @@ async function link(item, priceId, existing) {
   return stripe("POST", "payment_links", {
     line_items: [{ price: priceId, quantity: 1 }],
     metadata: { item: item.key },
-    // Back to the title, where Chef says thank you.
-    after_completion: { type: "redirect", redirect: { url: `${SITE}/?merci=${item.key}` } },
+    // Back to the title, where Chef says thank you, unless the item has a
+    // form to fill in first.
+    after_completion: {
+      type: "redirect",
+      redirect: { url: item.redirect ?? `${SITE}/?merci=${item.key}` },
+    },
     custom_fields: item.fields,
   });
 }
