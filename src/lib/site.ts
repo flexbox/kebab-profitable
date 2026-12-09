@@ -2,7 +2,7 @@
  * What the game says about itself to search engines, link previews and the
  * home screen. The words are French first, as the page is rendered in French.
  */
-export const SITE_URL = "https://kebab-profitable.vercel.app";
+export const SITE_URL = "https://kebab.weshipit.today";
 
 export const SITE_NAME = "Kebab Profitable";
 

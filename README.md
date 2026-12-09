@@ -3,7 +3,7 @@
 A small parody management game about indie hacking, made for
 [Indie Hackers Lille](https://luma.com/indiehackerslille).
 
-**Play it: https://kebab-profitable.vercel.app**
+**Play it: https://kebab.weshipit.today**
 
 You have just signed your *rupture conventionnelle*. You have €1,500, a studio
 in Lille, a kebab shop downstairs and one goal: **€270 of MRR**, the price of

@@ -2,7 +2,7 @@
 
 > A free parody management game about indie hacking, played in the browser, in French and English. Made for Indie Hackers Lille. You have just signed your rupture conventionnelle: €1,500, a studio in Lille, a kebab shop downstairs and one goal, €270 of MRR, the price of a kebab a day. Run out of cash and it's retour au CDI.
 
-- Play: https://kebab-profitable.vercel.app/
+- Play: https://kebab.weshipit.today/
 - No account and no download. The current run is saved in the browser.
 - Everyone plays the same run each day (a daily seed, Paris time), and wins go on a daily and an all-time leaderboard.
 - A good player is kebab profitable in about 40 game days, some 180 clicks.

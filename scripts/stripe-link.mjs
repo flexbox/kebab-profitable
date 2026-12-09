@@ -16,7 +16,7 @@ if (!key) {
   process.exit(1);
 }
 
-const SITE = "https://kebab-profitable.vercel.app";
+const SITE = "https://kebab.weshipit.today";
 
 /** A text field on the checkout page. Stripe allows three. */
 const field = (key, label, max, optional) => ({
