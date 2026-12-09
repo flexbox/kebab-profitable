@@ -8,7 +8,7 @@
 // From photos of the evening: white walls under a sloping ceiling crossed by
 // black steel beams and track spots, a black round column, light oak boards,
 // a high table for the laptop, a low fluted side table with the water, and
-// the wall of plants and moss with the yellow letters of the name in it.
+// the name on the wall in big orange letters.
 
 const TRIPLEX_FLOOR = 52
 /** The screen on its stand, and the slide inside its bezel. */
@@ -26,16 +26,9 @@ const TC = {
   ceiling: "#e4e0d8",
   steel: "#2b2a2c",
   steelLight: "#4d4c50",
-  moss: "#2c4424",
-  mossLight: "#3d5a30",
-  leaf: "#2f5e30",
   leafLight: "#4f8a44",
-  fern: "#86b860",
-  ball: "#a9d24c",
-  strand: "#c9ceb8",
-  plum: "#6c3a5c",
-  sign: "#ffd23a",
-  signShade: "#5a4a10",
+  sign: "#f47a24",
+  signShade: "#7a3410",
   sofa: "#41694a",
   sofaDark: "#30513a",
   sofaLight: "#5b8763",
@@ -57,26 +50,73 @@ const TC = {
 // The deck on the screen
 // ---------------------------------------------------------------------------
 
-/** A slide: blue, with the window's bar along the top, and its number in the corner. */
-function slide(n, paint) {
-  sprite(`triplex_slide_${n}`, { w: SLIDE.w, h: SLIDE.h }, (c) => {
+/** A slide: blue, with the window's bar along the top. */
+function slide(name, paint) {
+  sprite(`triplex_${name}`, { w: SLIDE.w, h: SLIDE.h }, (c) => {
     c.rect(0, 0, SLIDE.w, SLIDE.h, TC.slide)
     c.rect(0, 0, SLIDE.w, 1, TC.slideTop)
     paint(c)
   })
 }
-slide(0, (c) => {
-  c.text(3, 3, "HOW I SHIPPED", TC.slideText)
-  c.text(3, 10, "KEBAB", TC.slideText)
-  c.text(3, 17, "PROFITABLE", TC.slideText)
-  c.text(3, 24, "APERO 50", TC.grey)
-  // The kebab, after the title.
-  c.rect(26, 10, 5, 5, "#e9b44a")
-  c.rect(27, 11, 3, 2, "#5fa04a")
-  c.rect(26, 14, 5, 1, "#c0693f")
-  c.text(59, 24, "1/82", TC.grey, { align: "r" })
-})
-slide(1, (c) => {
+/** Lines of text down a slide: [text, colour, scale]. A scale-2 line takes two rows. */
+const lines = (rows) => (c) => {
+  let y = 3
+  for (const [str, colour, scale = 1] of rows) {
+    c.text(3, y, str, colour, { scale, gap: 1 })
+    y += scale === 2 ? 13 : 7
+  }
+}
+
+// Each founder presents their own project: its name and pitch, then the one
+// thing they would want you to remember. The chart and the thanks are everyone's.
+const DECKS = {
+  david: [
+    [["HOW I SHIPPED", TC.slideText], ["KEBAB", TC.slideText], ["PROFITABLE", TC.slideText]],
+    [["UN JEU,", TC.cream], ["EN UNE SEMAINE,", TC.cream], ["AVEC L'IA", TC.gold]],
+  ],
+  karl: [
+    [["VIGIE", TC.gold, 2], ["AGENTS IA POUR", TC.slideText], ["MARKETPLACES", TC.slideText]],
+    [["PEU DE CLIENTS,", TC.cream], ["DE GROS", TC.cream], ["CONTRATS", TC.gold]],
+  ],
+  mickael: [
+    [["SCRYBECAST", TC.gold], ["1 PODCAST =", TC.slideText], ["DES SEMAINES", TC.slideText], ["DE CONTENU", TC.slideText]],
+    [["PAS DEV.", TC.cream], ["SHIPPE", TC.cream], ["QUAND MEME.", TC.gold]],
+  ],
+  christophe: [
+    [["EANSCAN", TC.gold, 2], ["UN CODE-BARRES", TC.slideText], ["UNE FICHE", TC.slideText]],
+    [["API", TC.gold, 2], ["29 EUR / MOIS", TC.cream]],
+  ],
+  matthys: [
+    [["EKKLO", TC.gold, 2], ["UNE APP", TC.slideText], ["A SERIES", TC.slideText]],
+    [["12 JOURS", TC.gold], ["D'AFFILEE.", TC.cream], ["QUI DIT MIEUX ?", TC.cream]],
+  ],
+}
+/** What some slides have besides their text. */
+const DRAWN = {
+  // David's title has the kebab after it, as on the real one.
+  david_0: (c) => {
+    c.rect(26, 10, 5, 5, "#e9b44a")
+    c.rect(27, 11, 3, 2, "#5fa04a")
+    c.rect(26, 14, 5, 1, "#c0693f")
+  },
+  // A barcode going into Eanscan.
+  christophe_1: (c) => {
+    for (let x = 0; x < 20; x++) if ((x * 7) % 5 < 3) c.rect(38 + x, 4, 1, 10, TC.cream)
+  },
+  // The streak: twelve days in a row, each lit.
+  matthys_1: (c) => {
+    for (let d = 0; d < 12; d++) c.rect(50 + (d % 3) * 3, 3 + Math.floor(d / 3) * 3, 2, 2, TC.gold)
+  },
+}
+for (const [who, deck] of Object.entries(DECKS)) {
+  deck.forEach((rows, n) =>
+    slide(`${who}_${n}`, (c) => {
+      lines(rows)(c)
+      DRAWN[`${who}_${n}`]?.(c)
+    }),
+  )
+}
+slide("mrr", (c) => {
   // The chart everyone shows: MRR, month by month, up to the kebab line.
   c.text(3, 3, "MRR", TC.cream)
   c.text(59, 3, "270", TC.gold, { align: "r" })
@@ -84,12 +124,7 @@ slide(1, (c) => {
   ;[3, 5, 7, 10, 13, 17].forEach((h, i) => c.rect(6 + i * 9, 27 - h, 6, h, TC.green))
   c.rect(3, 27, SLIDE.w - 6, 1, TC.cream)
 })
-slide(2, (c) => {
-  c.text(4, 4, "0 LEVEE", TC.cream)
-  c.text(4, 12, "0 CDI", TC.cream)
-  c.text(4, 20, "1 KEBAB/JOUR", TC.gold)
-})
-slide(3, (c) => {
+slide("merci", (c) => {
   c.text(31, 7, "MERCI !", TC.gold, { align: "c" })
   c.text(31, 17, "QUESTIONS ?", TC.slideText, { align: "c" })
 })
@@ -139,52 +174,11 @@ sprite("triplex_mic", `
 // The room
 // ---------------------------------------------------------------------------
 
-/** Always the same plants in the same places. */
-function seeded(n) {
-  let a = n >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-/** The wall of plants: moss, big leaves, ferns, moss balls, strands hanging down, and the name in yellow letters. */
-function paintPlantWall(c, p, tint, x, y, w, h) {
-  const rnd = seeded(50)
-  p.r(x, y, w, h, TC.moss)
-  for (let k = 0; k < 40; k++) p.r(x + Math.floor(rnd() * w), y + Math.floor(rnd() * h), 2, 1, TC.mossLight)
-  // The big leaves first, then the ferns over them, then the moss balls.
-  for (let k = 0; k < 16; k++) {
-    const cx = x + 3 + Math.floor(rnd() * (w - 6))
-    const cy = y + 3 + Math.floor(rnd() * (h - 6))
-    c.ellipse(cx, cy, 3, 2, tint(k % 5 === 0 ? TC.plum : TC.leaf))
-    c.line(cx - 2, cy, cx + 2, cy, tint(TC.leafLight))
-  }
-  for (let k = 0; k < 14; k++) {
-    const fx = x + 2 + Math.floor(rnd() * (w - 4))
-    const fy = y + 1 + Math.floor(rnd() * (h - 10))
-    const lean = rnd() < 0.5 ? -1 : 1
-    for (let j = 0; j < 7; j++) {
-      p.r(fx + Math.round((j * lean) / 3), fy + j, 1, 1, TC.fern)
-      if (j % 2) p.r(fx + Math.round((j * lean) / 3) - 1, fy + j, 3, 1, darken(TC.fern, 0.15))
-    }
-  }
-  for (let k = 0; k < 7; k++) {
-    const sx = x + 2 + Math.floor(rnd() * (w - 4))
-    p.r(sx, y + 1, 1, 6 + Math.floor(rnd() * 8), TC.strand)
-  }
-  for (let k = 0; k < 18; k++) {
-    const bx = x + 2 + Math.floor(rnd() * (w - 4))
-    const by = y + 2 + Math.floor(rnd() * (h - 4))
-    c.circ(bx, by, 1, tint(TC.ball))
-  }
-  // The name, lit from inside: a dark edge so it reads over the leaves, then the yellow.
-  const lines = [["LE", 0], ["TRI", 11], ["PLEX", 22]]
-  for (const [word, dy] of lines) c.text(x + 9, y + 5 + dy, word, tint(TC.signShade), { scale: 2, gap: 1 })
-  for (const [word, dy] of lines) c.text(x + 8, y + 4 + dy, word, TC.sign, { scale: 2, gap: 1 })
+/** The name in big orange letters on the wall, lit from behind: a dark edge, then the orange. */
+function paintSign(c, tint, x, y) {
+  const words = [["LE", 0], ["TRI", 12], ["PLEX", 24]]
+  for (const [word, dy] of words) c.text(x + 1, y + 1 + dy, word, tint(TC.signShade), { scale: 2, gap: 1 })
+  for (const [word, dy] of words) c.text(x, y + dy, word, TC.sign, { scale: 2, gap: 1 })
 }
 
 function paintTriplex(c) {
@@ -221,9 +215,9 @@ function paintTriplex(c) {
     p.shine(sx - 3, WALL_Y + 13, 8, 12, 0.1, 0.5)
   }
 
-  // The wall of plants, on the left.
-  paintPlantWall(c, p, tint, 10, 16, 48, TRIPLEX_FLOOR - 19)
-  p.r(9, 15, 50, 1, TC.steel)
+  // The name, on the wall to the left.
+  p.shine(14, 12, 40, 36, 0.1, 0.5)
+  paintSign(c, tint, 20, 14)
 
   // The black round column.
   p.strips(63, WALL_Y, TRIPLEX_FLOOR - WALL_Y + 6, TC.steel, [[1, 0.25], [2, 0.1], [2, 0], [1, -0.2]])
@@ -240,7 +234,7 @@ function paintTriplex(c) {
   p.r(tv.x + 14, TRIPLEX_FLOOR, tv.w - 28, 2, TC.steel)
   p.shadow(tv.x + 6, TRIPLEX_FLOOR + 11, tv.w - 12, 2)
   p.box(tv.x, tv.y, tv.w, tv.h, "#111216")
-  c.stamp("triplex_slide_0", tv.x + 1, tv.y + 1)
+  c.stamp("triplex_merci", tv.x + 1, tv.y + 1)
   // The glow of it on the wall around.
   p.shine(tv.x - 4, tv.y - 2, 3, tv.h + 4, 0.12, 0.5)
   p.shine(tv.x + tv.w + 1, tv.y - 2, 3, tv.h + 4, 0.12, 0.5)

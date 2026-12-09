@@ -65,7 +65,7 @@ const row = (n: number, y: number, view: Seat["view"], who: Seat["who"][]): Seat
  */
 interface Place {
   room: "bar" | "triplex";
-  screen: (frame: number, beat: number) => string;
+  screen: (frame: number, beat: number, who: CharacterId) => string;
   screenAt: readonly [number, number];
   seats: Seat[];
   /** Laid over a row once it is drawn: [after row, sprite, x, y]. */
@@ -100,7 +100,11 @@ const PLACES: Record<Venue, Place> = {
   // and everyone on two rows of sofas facing them, their backs to you.
   triplex: {
     room: "triplex",
-    screen: (_, beat) => `triplex_slide_${Math.floor(beat / 20) % 4}`,
+    // The founder's own deck: their project, what to remember, the chart, the thanks.
+    screen: (_, beat, who) => {
+      const n = Math.floor(beat / 20) % 4;
+      return n < 2 ? `triplex_${who}_${n}` : n === 2 ? "triplex_mrr" : "triplex_merci";
+    },
     screenAt: [105, 14],
     seats: [
       ...row(0, 66, "b", ["c1b", "c7", 0, "c2b", "c8", "c3b", 1, "c4b"]),
@@ -153,7 +157,7 @@ export function drawBar(c: Ctx, art: Art, s: BarScene) {
   const seats = place.seats;
   c.drawImage(art[place.room], 0, 0);
   // The match goes on, or the slides do, whoever is watching.
-  sprite(c, art, place.screen(s.frame, s.beat), ...place.screenAt);
+  sprite(c, art, place.screen(s.frame, s.beat, s.who), ...place.screenAt);
 
   const settled = s.t >= APERO.settled;
   const toasting = s.t >= APERO.toast && s.t < APERO.toast + APERO.raised;
