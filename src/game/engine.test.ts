@@ -374,8 +374,15 @@ describe("rules", () => {
       // The first choice is the one that takes the advice.
       const outcomes = e.choices[0].outcomes;
       const usual = Math.max(...outcomes.map((o) => o.p ?? 1));
-      // It can go wrong, but it usually does not.
       expect(outcomes.length, e.id).toBeGreaterThanOrEqual(2);
+      // A coin flip, like Dagobert's sleeve: one way it pays, one way it backfires.
+      if (outcomes.every((o) => (o.p ?? 1) === usual)) {
+        const tones = outcomes.map(outcomeTone);
+        expect(tones, e.id).toContain("good");
+        expect(tones, e.id).toContain("bad");
+        continue;
+      }
+      // Otherwise it can go wrong, but it usually does not.
       for (const o of outcomes) {
         const pays = (o.p ?? 1) === usual && o.when?.mrrGrew !== false;
         expect(outcomeTone(o), `${e.id}: ${o.text.en}`).toBe(pays ? "good" : "bad");

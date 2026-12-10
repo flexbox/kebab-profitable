@@ -351,12 +351,11 @@ export const EVENTS: EventDef[] = [
         label: { fr: "Prendre la manche (120 €)", en: "Take the sleeve (€120)" },
         outcomes: [
           {
-            p: 4,
             effect: { cash: -120, audience: 60, audiencePct: 0.15 },
             tone: "good",
             text: {
-              fr: "Ton logo est sur les photos du mariage. Tout Internet a vu la manche gauche.",
-              en: "Your logo is in the wedding photos. The whole internet saw the left sleeve.",
+              fr: "Ton logo est superbe sur la manche gauche. Les invités demandent qui l'a dessiné, et les photos du mariage font le tour d'Internet.",
+              en: "Your logo looks stunning on the left sleeve. The guests ask who designed it, and the wedding photos go round the internet.",
             },
           },
           {
