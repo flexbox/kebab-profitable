@@ -53,9 +53,15 @@ export async function board(store: ScoreStore, seed: string): Promise<Board> {
   return { week: week.slice(0, TOP), allTime };
 }
 
-/** Seeds that still accept scores: today and yesterday, Paris time. */
+/**
+ * Seeds that still accept scores: today and yesterday, Paris time. Yesterday
+ * is the calendar day before, not 24 hours ago: the night the clocks go
+ * forward, 24 hours before 00:30 is the day before yesterday.
+ */
 export function openSeeds(now: Date): string[] {
-  return [seedFor(now), seedFor(new Date(now.getTime() - 24 * 60 * 60 * 1000))];
+  const today = seedFor(now);
+  const noon = Date.parse(`${today}T12:00:00Z`);
+  return [today, new Date(noon - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)];
 }
 
 /**
