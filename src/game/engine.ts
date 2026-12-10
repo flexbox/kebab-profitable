@@ -773,6 +773,11 @@ function playable(s: GameState, e: EventDef): boolean {
   );
 }
 
+/** Whether the card could be dealt in this state: for the property tests. */
+export function canDeal(s: GameState, id: string): boolean {
+  return playable(s, eventCard(id));
+}
+
 /**
  * The card of an evening at the bar. Indie Hackers hosts the first one; then
  * it is anybody at the table, someone not met yet if there is one left.

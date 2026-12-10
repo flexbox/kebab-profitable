@@ -120,6 +120,11 @@ const PLACES: Record<Venue, Place> = {
 const ORDER = [4, 11, 1, 14, 6, 9, 3, 12, 0, 15, 7, 10, 2, 13, 5, 8];
 const TURN = Array.from({ length: 16 }, (_, i) => ORDER.indexOf(i));
 
+/** The seats kept for the members who are not the founder, by venue: for the tests. */
+export function memberSeats(venue: keyof typeof PLACES): number[] {
+  return PLACES[venue].seats.flatMap((seat) => (typeof seat.who === "number" ? [seat.who] : []));
+}
+
 export interface BarScene {
   who: CharacterId;
   /** Where the evening is. */
