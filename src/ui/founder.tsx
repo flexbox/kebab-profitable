@@ -1,32 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { UI } from "@/i18n/strings";
-import { FOUNDER_LINK } from "@/lib/site";
-import type { Seats } from "@/server/founder";
+import { FOUNDER_LINK, seatsLeft, type Seats } from "@/lib/site";
 import { useLang } from "./lang";
 
-/** Asked once per page load, whichever screen asks first. */
-let asked: Promise<Seats | null> | null = null;
-
-/** Founder cards still for sale, or null while unknown or when Stripe cannot say. */
+/** Founder cards still for sale, while the game sells them. */
 export function useFounderSeats(): Seats | null {
-  const [seats, setSeats] = useState<Seats | null>(null);
-  useEffect(() => {
-    if (!FOUNDER_LINK) return;
-    asked ??= fetch("/api/founder-seats")
-      .then((res) => res.json())
-      .then((json) => (typeof json?.left === "number" ? (json as Seats) : null))
-      .catch(() => null);
-    let live = true;
-    asked.then((found) => {
-      if (live) setSeats(found);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
-  return seats;
+  return FOUNDER_LINK ? seatsLeft() : null;
 }
 
 /** "7 of 10 seats left", or that they are all taken. Nothing while unknown. */
