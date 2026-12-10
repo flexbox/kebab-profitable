@@ -49,7 +49,7 @@ interface Seat {
   view: "f" | "b";
   /** Rows are drawn back to front: 0 is the furthest. */
   row: number;
-  /** Someone from the crowd, or the place of one of the four members who are not the founder. */
+  /** Someone from the crowd, or the place of one of the five members who are not the founder. */
   who: string | number;
 }
 
@@ -89,7 +89,7 @@ const PLACES: Record<Venue, Place> = {
     screenAt: [71, 7],
     seats: [
       ...row(0, 49, "f", ["c1", "c2", 0, "c3", "c4", 1, "c5", "c6"]),
-      ...row(1, 88, "b", ["c7", 2, "c8", "c9", "c10", "c11", 3, "c12"]),
+      ...row(1, 88, "b", ["c7", 2, "c8", "c9", 4, "c11", 3, "c12"]),
     ],
     over: [[0, "bar_table", 32, 68]],
     glass: (seat) => (seat.row === 0 ? [seat.x + 10, 70] : [seat.x + 2, 81]),
@@ -108,7 +108,7 @@ const PLACES: Record<Venue, Place> = {
     screenAt: [105, 14],
     seats: [
       ...row(0, 66, "b", ["c1b", "c7", 0, "c2b", "c8", "c3b", 1, "c4b"]),
-      ...row(1, 93, "b", ["c9", "c5b", 2, "c10", "c6b", "c11", 3, "c12"]),
+      ...row(1, 93, "b", ["c9", "c5b", 2, "c10", 4, "c11", 3, "c12"]),
     ],
     over: [[0, "triplex_sofa", 28, 80], [1, "triplex_sofa", 28, 107]],
     head: [76, 35],

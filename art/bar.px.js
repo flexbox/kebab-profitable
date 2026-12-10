@@ -282,7 +282,7 @@ const BAR_GRIN = [...gladEyes(0, 1), grid(5, 9, "MxxM\n.MM.")]
   figure("bar_pint", { w: 3, h: 4 }, base.k, "xxx\njJj\njJj\njjj")
 
   // The members, with what they always wear. Any of them may be the founder,
-  // who stands; the other four sit, two on each side.
+  // who stands; the other five sit among the crowd.
   for (const [who, look] of Object.entries(PEOPLE)) {
     pal({
       ...base,
