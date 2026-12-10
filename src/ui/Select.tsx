@@ -17,6 +17,15 @@ import { Handle, Portrait } from "./Portrait";
  */
 const FIRST_PICK: CharacterId = "karl";
 
+/**
+ * The order on screen: the founder card for sale first, where a phone sees it
+ * without scrolling, and David's card in the last place it left.
+ */
+const ROSTER = [
+  ...CHARACTERS.filter((c) => c.id !== "david"),
+  ...CHARACTERS.filter((c) => c.id === "david"),
+];
+
 export function Select({
   onPick,
   onBack,
@@ -46,7 +55,40 @@ export function Select({
       <main>
         <h1 className="screen-title">{t(UI.chooseCharacter)}</h1>
         <ul className="roster">
-          {CHARACTERS.map((c) => (
+          <li className="card who who-locked">
+            <div className="who-head">
+              <div className="portrait portrait-lg portrait-empty" aria-hidden="true">
+                ?
+              </div>
+              <div>
+                <h2>{t(UI.custom)}</h2>
+                <p className="muted">{t(UI.customRole)}</p>
+              </div>
+            </div>
+            {/* Laid out like the cards beside it: this is what one gets. */}
+            <dl className="traits">
+              <div className="trait trait-good">
+                <dt>
+                  <span className="trait-kind">{t(UI.perk)}</span>
+                </dt>
+                <dd>{t(UI.customPerk)}</dd>
+              </div>
+              <div className="trait trait-bad">
+                <dt>
+                  <span className="trait-kind">{t(UI.flaw)}</span>
+                </dt>
+                <dd>{t(UI.customFlaw)}</dd>
+              </div>
+              <div className="trait">
+                <dt>
+                  <span className="trait-kind">{t(UI.signature)}</span> {t(UI.customIdea)}
+                </dt>
+              </div>
+            </dl>
+            <SeatsLeft seats={seats} />
+            <FounderBuy seats={seats} />
+          </li>
+          {ROSTER.map((c) => (
             <li key={c.id} className={newcomer && c.id === FIRST_PICK ? "card who who-pick" : "card who"}>
               <div className="who-head">
                 <Portrait who={c.id} className="portrait portrait-lg" />
@@ -88,39 +130,6 @@ export function Select({
               </button>
             </li>
           ))}
-          <li className="card who who-locked">
-            <div className="who-head">
-              <div className="portrait portrait-lg portrait-empty" aria-hidden="true">
-                ?
-              </div>
-              <div>
-                <h2>{t(UI.custom)}</h2>
-                <p className="muted">{t(UI.customRole)}</p>
-              </div>
-            </div>
-            {/* Laid out like the cards beside it: this is what one gets. */}
-            <dl className="traits">
-              <div className="trait trait-good">
-                <dt>
-                  <span className="trait-kind">{t(UI.perk)}</span>
-                </dt>
-                <dd>{t(UI.customPerk)}</dd>
-              </div>
-              <div className="trait trait-bad">
-                <dt>
-                  <span className="trait-kind">{t(UI.flaw)}</span>
-                </dt>
-                <dd>{t(UI.customFlaw)}</dd>
-              </div>
-              <div className="trait">
-                <dt>
-                  <span className="trait-kind">{t(UI.signature)}</span> {t(UI.customIdea)}
-                </dt>
-              </div>
-            </dl>
-            <SeatsLeft seats={seats} />
-            <FounderBuy seats={seats} />
-          </li>
         </ul>
       </main>
       <Footer />
