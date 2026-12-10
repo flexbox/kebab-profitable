@@ -723,7 +723,8 @@ export const URGENT_CARDS: EventDef[] = [
       fr: "Un prospect t'écrit : « Je suis dispo maintenant, vous me montrez ? » Ton MVP démarre une fois sur deux.",
       en: "A prospect writes: “I'm free now, can you show me?” Your MVP starts one time in two.",
     },
-    when: { hasProject: true, launched: false, minBuilt: 0.3 },
+    // Work left to cut, or "everything else, you can cut" cuts nothing.
+    when: { hasProject: true, launched: false, minBuilt: 0.3, minMvpLeft: 14 },
     urgent: {
       seconds: 8,
       missed: [
