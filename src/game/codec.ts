@@ -9,6 +9,7 @@ import type { Move } from "./types";
  *   a-i  an action (by position in ACTIONS)
  *   0-3  a meal (by position in MEALS)
  *   x-z  an event choice (0, 1, 2)
+ *   Cn   an event choice from 3 on (one base-36 digit): the URSSAF bot's rating
  *   T    an urgent card the clock ran out on
  *   k    a dismissed month report
  *   S    a month report posted on X
@@ -25,7 +26,7 @@ export function encodeMoves(moves: readonly Move[]): string {
         out += String(MEALS.findIndex((m) => m.id === move.id));
         break;
       case "choice":
-        out += String.fromCharCode(120 + move.id);
+        out += move.id < 3 ? String.fromCharCode(120 + move.id) : "C" + move.id.toString(36);
         break;
       case "miss":
         out += "T";
@@ -53,6 +54,11 @@ export function decodeMoves(code: string): Move[] {
       if (!def) throw new Error("Bad idea code");
       moves.push({ t: "idea", id: def.id });
       i += 2;
+    } else if (c === "C") {
+      const id = parseInt(code[i + 1] ?? "", 36);
+      if (!(id >= 3)) throw new Error("Bad choice code");
+      moves.push({ t: "choice", id });
+      i += 1;
     } else if (c === "T") {
       moves.push({ t: "miss" });
     } else if (c === "k") {
