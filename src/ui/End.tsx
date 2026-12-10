@@ -118,11 +118,6 @@ export function End({
   // A saved win is shared with its own address, and so its own picture: for
   // whoever opens it, a dare.
   const sharePath = sent.status === "done" ? sent.path : "";
-  // A win is shared once its score is saved, so the post shows that score. If
-  // the board cannot take it (closed, or the run is from another day), the
-  // player may still share the game.
-  const canShare =
-    !won || sent.status === "done" || (sent.status === "error" && sent.error !== "pseudo");
   // Chef asks for the post another way each run: one deck per day and outcome.
   const calls = won ? UI.shareCalls.won : UI.shareCalls.lost;
   const shareCall = shuffle(calls, stream(state.seed, "share", outcome.result))[
@@ -190,6 +185,23 @@ export function End({
           </aside>
         )}
 
+        {/* Chef asks for the post as soon as the run ends: a win is when the
+            player most wants to brag. Before the score is saved the post
+            carries the days and the game's address; once it is saved, the
+            rank and the win's own address, a dare for whoever opens it. */}
+        <aside className="chef end-share">
+          <Portrait who="chef" className="portrait portrait-md" />
+          <p>
+            <strong>Chef</strong> {t(shareCall)}
+          </p>
+          <ShareButtons
+            text={t(shareText)}
+            path={sharePath}
+            outcome={outcome.result}
+            primary={won && !canSubmit}
+          />
+        </aside>
+
         {won && sent.status !== "done" && (
           <form className="submit" onSubmit={send}>
             <label htmlFor="pseudo">{t(UI.yourPseudo)}</label>
@@ -243,22 +255,6 @@ export function End({
           </section>
         )}
 
-        {/* Chef speaks once, and only once there is something to post: a saved
-            win is on the board, a lost run has its line ready. */}
-        {canShare && (
-          <aside className="chef end-share">
-            <Portrait who="chef" className="portrait portrait-md" />
-            <p>
-              <strong>Chef</strong> {t(shareCall)}
-            </p>
-            <ShareButtons
-              text={t(shareText)}
-              path={sharePath}
-              outcome={outcome.result}
-              primary={won && !canSubmit}
-            />
-          </aside>
-        )}
 
         <div className="end-actions">
           {/* One filled button: playing again after a lost run. */}
