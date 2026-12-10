@@ -180,11 +180,27 @@ function chef(s: GameState, cue: ChefCue) {
 }
 
 /**
+ * Weeks of code and nobody told: Chef's tips said to post by night and ship
+ * the moment it is ready. He brings it up at the first lunch past two weeks,
+ * whatever else he had to say, then once a week while it lasts.
+ */
+function codingAlone(s: GameState): boolean {
+  if (s.codingSince === undefined) return false;
+  if (s.day - s.codingSince < B.coachCodingDays) return false;
+  const last = s.codingNagged ?? -Infinity;
+  return last < s.codingSince || s.day - last >= B.coachCodingAgain;
+}
+
+/**
  * At lunch, about one day in two, Chef looks up from the spit and talks about
  * your business instead of your plate. He speaks to what he sees, or gives
  * the advice he gives everyone.
  */
 function coaching(s: GameState): ChefCue | null {
+  if (codingAlone(s)) {
+    s.codingNagged = s.day;
+    return "coachCoding";
+  }
   if (rand(s.seed, "coach", s.day) >= B.coachChance) return null;
   const p = s.project;
   const mrr = mrrOf(s);
@@ -327,6 +343,7 @@ function holds(s: GameState, cond: Condition | undefined): boolean {
 function dropProject(s: GameState) {
   if (s.project) s.usedIdeas.push(s.project.ideaId);
   s.project = null;
+  s.codingSince = undefined;
   s.offer = drawIdeas(s.seed, s.ideaDraws, s.character, s.usedIdeas);
   s.ideaDraws++;
 }
@@ -511,6 +528,7 @@ function act(s: GameState, id: ActionId) {
       const points = B.coderPoints * eff * (mods.coderMult ?? 1);
       p.built += points;
       s.stats.coded++;
+      s.codingSince ??= s.day;
       s.moral = clamp(s.moral - 2);
       if (!p.launched) {
         const pct = Math.min(100, Math.floor((p.built / p.mvpSize) * 100));
@@ -630,6 +648,9 @@ function act(s: GameState, id: ActionId) {
       break;
     }
   }
+
+  // Showing the work to anyone ends a stretch of coding alone.
+  if (id === "shipper" || id === "poster" || id === "demarcher") s.codingSince = undefined;
 
   if (free) return; // a free pivot costs no time at all
 

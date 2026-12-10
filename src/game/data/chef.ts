@@ -37,6 +37,7 @@ export type ChefCue =
   // At lunch, now and then, he talks about your business instead of your plate.
   | "coach"
   | "coachBuilding"
+  | "coachCoding"
   | "coachNoCustomers"
   | "coachFlat"
   | "coachGrowing"
@@ -449,6 +450,30 @@ export const CHEF: Record<ChefCue, L[]> = {
     {
       fr: "Sur ton forum ils disent « ship fast ». Moi je dis « c'est prêt dans deux minutes ». C'est la même idée.",
       en: "On your forum they say “ship fast”. I say “ready in two minutes”. Same idea.",
+    },
+  ],
+  // Weeks of nothing but code: no post, no launch, no outreach. He does not
+  // wait for his turn to say so.
+  coachCoding: [
+    {
+      fr: "Deux semaines que tu codes sans lever le nez, chef. Je t'ai dit : le jour tu codes, le soir tu postes. Tu as entendu la moitié.",
+      en: "Two weeks of coding without looking up, chef. I told you: code by day, post by night. You heard half of it.",
+    },
+    {
+      fr: "Je vois ta fenêtre allumée tous les soirs. Personne d'autre ne la voit. C'est ça, le problème.",
+      en: "I see your window lit up every night. Nobody else does. That is the problem.",
+    },
+    {
+      fr: "Tu codes, tu codes. Moi si je faisais cuire la viande sans jamais ouvrir le rideau, on appellerait ça un barbecue privé.",
+      en: "You code and you code. If I cooked the meat and never raised the shutter, they would call it a private barbecue.",
+    },
+    {
+      fr: "Personne ne sait que ton produit existe. Pas un post, pas un message. Même ma broche a plus d'abonnés, et elle ne parle pas.",
+      en: "Nobody knows your product exists. Not one post, not one message. Even my spit has more followers, and it does not talk.",
+    },
+    {
+      fr: "Je te donne des conseils gratuits, chef, et tu les jettes comme la salade que tu laisses. Ce soir tu postes. Après tu reviens me voir.",
+      en: "I give you free advice, chef, and you throw it away like the lettuce you leave. Tonight you post. Then come back and see me.",
     },
   ],
   // On sale, and nobody has bought.

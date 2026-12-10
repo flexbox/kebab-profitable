@@ -188,6 +188,13 @@ export interface GameState {
    * Absent from a run saved before he kept count.
    */
   chefSaid?: Record<string, number>;
+  /**
+   * The day the founder started coding without showing anyone: no post, no
+   * launch, no outreach since. Unset while they are not coding.
+   */
+  codingSince?: number;
+  /** The last lunch Chef spent on it. */
+  codingNagged?: number;
   log: LogEntry[];
   /** Entries ever written to the log, including the ones it has dropped. */
   logCount: number;

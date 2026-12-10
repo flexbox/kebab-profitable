@@ -621,6 +621,37 @@ describe("rules", () => {
     }
   });
 
+  it("has Chef step in when the founder only codes for weeks", () => {
+    const lines = (cue: keyof typeof CHEF) => new Set(CHEF[cue].map((l) => l.fr));
+    const nags = lines("coachCoding");
+    // Codes every slot (rests when spent), even past a ready MVP: never posts, ships or reaches out.
+    const play = (night: "coder" | "poster") => {
+      let s = createRun("coding-alone", "david");
+      const heard: number[] = [];
+      while (!s.outcome && s.day <= 40) {
+        if (s.phase === "slot") {
+          const can = (id: string) => legalActions(s).find((o) => o.id === id)?.enabled;
+          const want = s.energie < 22 ? "repos" : s.slot === 2 ? night : "coder";
+          s = apply(s, { t: "act", id: can(want) ? want : "repos" });
+        } else {
+          const lunch = s.phase === "meal";
+          s = toSlot(s);
+          if (lunch && nags.has(s.chef!.fr)) heard.push(s.day);
+        }
+      }
+      return { heard, s };
+    };
+    const alone = play("coder");
+    expect(alone.heard.length).toBeGreaterThan(0);
+    expect(alone.heard[0]).toBeGreaterThanOrEqual(1 + B.coachCodingDays);
+    // Once a week at most, while it lasts.
+    for (let i = 1; i < alone.heard.length; i++) {
+      expect(alone.heard[i] - alone.heard[i - 1]).toBeGreaterThanOrEqual(B.coachCodingAgain);
+    }
+    // Posting by night, as he said: he has nothing to add.
+    expect(play("poster").heard).toEqual([]);
+  });
+
   it("rejects illegal moves and leaves the state untouched", () => {
     const s = createRun("illegal", "david");
     expect(() => apply(s, { t: "act", id: "coder" })).toThrow();

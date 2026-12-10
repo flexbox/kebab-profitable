@@ -98,6 +98,10 @@ export const B = {
   coachChance: 0.5,
   /** From this day on, he asks why nothing is on sale yet. */
   coachBuildingDay: 5,
+  /** Days of coding without posting, shipping or reaching out before he steps in. */
+  coachCodingDays: 14,
+  /** If it goes on, he brings it up again this many days later. */
+  coachCodingAgain: 7,
   /** Followers it takes for him to ask where the customers are. */
   coachAudience: 150,
   /** Below this, he can see you counting your coins. */
