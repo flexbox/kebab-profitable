@@ -178,7 +178,7 @@ mkdirSync(cards, { recursive: true });
 writePng(join(cards, "site.png"), sitePicture);
 files++;
 const chef = enlarge(readPng(join(out, "sprites", "portrait_chef.png")), CHEF_SCALE);
-for (const who of ["david", "karl", "mickael", "christophe", "matthys"]) {
+for (const who of ["david", "karl", "mickael", "christophe", "matthys", "patrick"]) {
   const card = enlarge(readPng(join(out, "scenes", "og_win.png")), SHARE_SCALE);
   const winner = enlarge(readPng(join(out, "sprites", `${who}_cheer_0_day.png`)), WINNER_SCALE);
   // Feet on the rug, a little above the bottom edge.

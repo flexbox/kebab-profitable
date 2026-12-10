@@ -91,7 +91,7 @@ Next.js itself still runs on Node.
 ## The pixel art
 
 All of the art is written as code in `art/kebab.px.js`: the room in each light
-(morning, afternoon, rain, evening, night), the five characters in each pose,
+(morning, afternoon, rain, evening, night), the six characters in each pose,
 and the props. The faces have their own file, `art/faces.px.js`, included by
 the first: the members' portraits and the guests' avatars, all built on one
 head turned three-quarters, the way a 16-bit role-playing game draws the faces

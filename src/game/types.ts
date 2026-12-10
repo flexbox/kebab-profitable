@@ -8,7 +8,8 @@ export type CharacterId =
   | "karl"
   | "mickael"
   | "christophe"
-  | "matthys";
+  | "matthys"
+  | "patrick";
 
 export type ActionId =
   | "coder"
@@ -238,6 +239,8 @@ export interface CharacterMods {
   viralMult?: number;
   /** Chance that a Coder slot goes to rewriting the stack. */
   shinyChance?: number;
+  /** Daily chance that the morning goes to reading competitors' revenue. */
+  towerChance?: number;
 }
 
 export interface CharacterDef {

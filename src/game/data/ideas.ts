@@ -93,6 +93,22 @@ export const IDEAS: IdeaDef[] = [
     tags: ["mobile"],
     owner: "matthys",
   },
+  {
+    id: "snapcal",
+    name: { fr: "SnapCal", en: "SnapCal" },
+    pitch: {
+      fr: "Tu photographies ton assiette, l'IA compte les calories. Cal AI en fait 100 millions, il en reste bien un peu.",
+      en: "Snap your plate, the AI counts the calories. Cal AI makes 100 million from it; there must be some left.",
+    },
+    price: 9,
+    mvp: 48,
+    churn: 0.03,
+    trickle: 1.2,
+    burst: 1.2,
+    outreach: 0.5,
+    tags: ["mobile", "ai"],
+    owner: "patrick",
+  },
 
   // --- the classics of the scene ---------------------------------------------
   {

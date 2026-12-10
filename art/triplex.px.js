@@ -90,6 +90,10 @@ const DECKS = {
     [["EKKLO", TC.gold, 2], ["UNE APP", TC.slideText], ["A SERIES", TC.slideText]],
     [["12 JOURS", TC.gold], ["D'AFFILEE.", TC.cream], ["QUI DIT MIEUX ?", TC.cream]],
   ],
+  patrick: [
+    [["SNAPCAL", TC.gold, 2], ["1 PHOTO =", TC.slideText], ["LES CALORIES", TC.slideText]],
+    [["VIVEMENT", TC.cream], ["LA RETRAITE", TC.cream], ["POUR SHIPPER", TC.gold]],
+  ],
 }
 /** What some slides have besides their text. */
 const DRAWN = {

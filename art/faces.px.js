@@ -156,7 +156,7 @@ function fade(top, bottom, steps = 4) {
 // ---------------------------------------------------------------------------
 
 /**
- * Each of the five is drawn after their avatar on X, with their agreement:
+ * Each member is drawn after their avatar on X or a photo they sent, with their agreement:
  * their skin, hair, beard and clothes are their own. What they share is here:
  * the ink, the whites of the eyes, and a yellow skin for whoever joins before
  * their own face is drawn.
@@ -659,6 +659,57 @@ face("portrait_matthys", {
     grid(18, 4, ".x.\nx.x"),
   ],
   shadow: "KLZyw",
+})
+
+/** A crew cut: close to the skull, the hairline a little back at the temples. */
+const CROP = `
+  ................................
+  ...........KKKKKKKKKK...........
+  ........KKKLKKLKKLKKKKKK........
+  ......KKKLKKLKKLKKLKKKKKKK......
+  .....KKLKKLKKLKKKKKKKKKZKKK.....
+  ....KKKKKKKKKKKKKKKKKKZKKKKK....
+  ....KKKKZKKKKZKKKKZKKZKKKKKK....
+  ....KKZ..ZZKZ..ZZZ.ZZ..ZKKKK....
+  ....KZ..................KKKK....
+  ....Z....................KKZ....
+  .........................KZ.....`
+
+// Patrick Lesaint (@lnxpck), after the photo he sent with his founder card:
+// short brown hair, square glasses with a dark top rim and a copper bottom,
+// pale blue eyes, a sandy beard going grey at the chin, a black mock neck, in
+// a bright office out of focus behind him.
+face("portrait_patrick", {
+  look: {
+    ...MEMBER,
+    ...skinOf("#e8b49a"),
+    ...hairOf("#6a5444", "#b4a090"),
+    f: "#e2dcd4", o: "#a86a44",
+    m: "#9a5a4a", r: "#c47a68",
+    e: "#8ea6b4", E: "#4a5e6c",
+    g: "#2e2a2c", a: "#b0683c",
+    ...shirtOf("#232328"),
+    u: "#1c1c20", U: "#34343a",
+  },
+  ground: [
+    fade("#e6ebee", "#b8c0c4"),
+    // The windows, and a desk in the room behind him.
+    rect(25, 2, 7, 13, "#f6f8f8"),
+    rect(28, 2, 1, 13, "#c8d0d4"),
+    rect(0, 17, 6, 2, "#d8dcdc"),
+    rect(0, 19, 6, 1, "#8a9094"),
+  ],
+  brows: "level",
+  mouth: "flat",
+  // The moustache is gingery where the rest of the beard has gone grey.
+  under: [TEE, ROLL_NECK, BEARD, grid(12, 22, ".ooooooo.\no.......o")],
+  over: [
+    CROP,
+    SQUARE,
+    // The copper under each lens.
+    grid(8, 18, "aaaaaa"),
+    grid(20, 18, "aaaa"),
+  ],
 })
 
 // ---------------------------------------------------------------------------

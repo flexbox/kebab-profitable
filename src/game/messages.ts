@@ -255,6 +255,10 @@ export const M = {
     fr: "Tu publies ton bilan sur X. Dire ses chiffres tout haut, ça soulage.",
     en: "You post your report on X. Saying the numbers out loud is a relief.",
   }),
+  tower: (): L => ({
+    fr: "Tu ouvres Sensor Tower « deux minutes ». À midi, tu connais le MRR de tous tes concurrents, et pas le tien.",
+    en: "You open Sensor Tower “for two minutes”. By noon you know every competitor's MRR, and not your own.",
+  }),
   coffee: (): L => ({
     fr: "« Un café ? » Tu n'as pas su dire non. L'après-midi y passe.",
     en: "“Coffee?” You couldn't say no. There goes the afternoon.",

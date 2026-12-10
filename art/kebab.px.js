@@ -845,6 +845,8 @@ function sideProps(who) {
       return [px(2, 8, "x")]
     case "matthys": // the cap, its peak where he looks
       return [rect(1, 1, 7, 3, "y"), rect(1, 3, 7, 1, "w"), rect(6, 4, 4, 1, "w"), px(5, 2, "x")]
+    case "patrick": // the arm of the glasses, back to the ear
+      return [rect(3, 7, 4, 1, "p")]
     default:
       return []
   }
@@ -1024,7 +1026,7 @@ for (const [kind, draw] of Object.entries(SCREENS)) {
 // ---------------------------------------------------------------------------
 
 /**
- * Everyone shares one body. Each of the five members is drawn after their
+ * Everyone shares one body. Each member is drawn after their
  * avatar on X, with their agreement: their skin, hair, beard and clothes are
  * in `PEOPLE`. Nobody is yellow any more: the skin and hair below are only
  * what a new member gets before their own face is drawn. They are drawn the way a 16-bit role-playing game draws its party:
@@ -1110,6 +1112,14 @@ const PEOPLE = {
       y: "#2e2c36", w: "#1a191f", p: "#e8502e",
       Q: "#3c3644", U: "#2a2630", q: "#544c5e", S: "#b8b0a0", O: "#f4eedd",
     },
+  },
+  // After the photo he sent with his founder card: a brown crew cut, square
+  // dark glasses (`p`), a sandy beard going grey at the chin, a black mock
+  // neck. Dark jeans.
+  patrick: {
+    shirt: "#26262c",
+    beard: true,
+    wear: { H: "#e8b49a", I: "#f6d2bc", Y: "#c8907a", K: "#6a5444", L: "#8a7060", Z: "#4a3a2e", m: "#9a5a4a", B: "#b4a090", F: "#e2dcd4", p: "#2a2628" },
   },
 }
 
@@ -1337,6 +1347,30 @@ const HAIR = {
       KKKKKKKKKKKKKK`,
   },
 }
+// A crew cut: short all over, the forehead clear.
+HAIR.patrick = {
+  front: `
+    ..KKKKKKKKKK..
+    .KKLKKLKKLKKK.
+    KKLKKLKKLKKKKK
+    KKZZKZZKZZZZKK
+    KZHHHHHHHHHHZK
+    KZHHHHHHHHHHZK`,
+  side: `
+    ..KKKKKK.
+    .KKLKKLKK
+    KLKKLKKKK
+    KKKZZKZZ.
+    KKZHHHHH.
+    KZHHHHHH.`,
+  back: `
+    ..KKKKKKKKKK..
+    .KKLKKLKKLKKK.
+    KKLKKLKKLKKKKK
+    KKKKKKKKKKKKKK
+    KKKKKKKKKKKKKK
+    KZKKKKKKKKKKZK`,
+}
 const hair = (who, view, x = 0, y = 0) => (HAIR[who] ? [grid(x, y, HAIR[who][view])] : [])
 
 /** What is on the chest, from the front: the body's top-left corner is at x, y. */
@@ -1403,6 +1437,8 @@ function props(who, back) {
       return back
         ? [rect(2, 0, 10, 1, "y"), rect(1, 1, 12, 3, "y"), rect(1, 3, 12, 1, "w"), rect(5, 4, 4, 1, "w"), grid(5, 5, ".LL.\nKLLK")]
         : [rect(2, 0, 10, 1, "y"), rect(1, 1, 12, 3, "y"), rect(1, 3, 12, 1, "w"), rect(8, 4, 6, 1, "w"), grid(5, 1, ".x.\nx.x")]
+    case "patrick": // square glasses, a dark rim between the eyes and out to the ears
+      return back ? [] : [rect(5, 7, 4, 1, "p"), rect(1, 7, 2, 1, "p"), rect(11, 7, 2, 1, "p"), rect(3, 6, 2, 1, "p"), rect(9, 6, 2, 1, "p")]
     case "shades": // dark glasses over the eyes: for whoever sets `shades`
       return back ? [] : [rect(3, 7, 8, 2, "k"), px(4, 7, "s"), px(8, 7, "s")]
     default:
@@ -1809,7 +1845,7 @@ include("faces.px.js")
 // ---------------------------------------------------------------------------
 //
 // 200 by 105, built six times larger (1200 by 630, what social networks ask
-// for): the title, the goal, Chef, and the five founders with a fist in the
+// for): the title, the goal, Chef, and the six founders with a fist in the
 // air, on the rug.
 pal({ n: "#0e2439", N: "#0a1b2c", a: "#f2b43c", x: "#f4eedd", g: "#9fb3c8", r: "#a8322c", R: "#7e2420", o: "#d9a441", f: "#6e4a30", F: "#5a3a24", e: "#8a6040" })
 // The floor: boards, then the rug with its border.
@@ -1825,7 +1861,7 @@ scene("og", { w: 200, h: 105, bg: "n" },
     text(12, 61, "LE JEU DES INDIE HACKERS LILLE", "g")),
   layer("people",
     stamp("portrait_chef", 156, 12),
-    ...["david", "karl", "mickael", "christophe", "matthys"].map((who, i) => stamp(`${who}_cheer_0_day`, 24 + i * 34, 70))),
+    ...["david", "karl", "mickael", "christophe", "matthys", "patrick"].map((who, i) => stamp(`${who}_cheer_0_day`, 16 + i * 28, 70))),
 )
 
 // The picture a win is shared with: the same floor under a smaller title, and

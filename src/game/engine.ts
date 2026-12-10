@@ -970,6 +970,15 @@ function morning(s: GameState): boolean {
     chef(s, "lostDay");
     return true;
   }
+
+  // Patrick's flaw: the morning sometimes goes to his competitors' revenue.
+  const tower = character(s.character).mods.towerChance;
+  if (tower && s.skipSlots === 0 && rand(s.seed, "tower", s.day) < tower) {
+    s.moral = clamp(s.moral - 3);
+    log(s, M.tower());
+    spendHunger(s);
+    s.slot++;
+  }
   return false;
 }
 

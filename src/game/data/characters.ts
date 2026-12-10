@@ -135,6 +135,29 @@ export const CHARACTERS: CharacterDef[] = [
     handle: "MatthysDev",
     mods: { sleepMult: 1.3, viralMult: 2, shinyChance: 0.1 },
   },
+  {
+    id: "patrick",
+    name: "Patrick Lesaint",
+    role: { fr: "Dev mobile, chasseur de MRR", en: "Mobile dev, MRR hunter" },
+    perk: {
+      name: { fr: "Vétéran de l'App Store", en: "App Store veteran" },
+      desc: {
+        fr: "Il connaît la route par cœur : Coder rapporte 30 % de points en plus.",
+        en: "He knows the road by heart: Code yields 30% more points.",
+      },
+    },
+    flaw: {
+      name: { fr: "Accro à Sensor Tower", en: "Sensor Tower addict" },
+      desc: {
+        fr: "Certains matins, il les passe à éplucher les revenus de ses concurrents. La matinée y passe, et un peu de moral avec.",
+        en: "Some mornings go to poring over his competitors' revenue. The morning is gone, and a little morale with it.",
+      },
+    },
+    signatureIdea: "snapcal",
+    site: "",
+    handle: "lnxpck",
+    mods: { coderMult: 1.3, towerChance: 0.1 },
+  },
 ];
 
 export const CHARACTER_IDS = CHARACTERS.map((c) => c.id);
