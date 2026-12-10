@@ -271,9 +271,13 @@ The game is free. It sells two things, each once, through Stripe Payment Links:
 
 - **a kebab, €9.** After a win, the end screen offers to buy the author a
   real one.
-- **a founder card of your own, €27.** The last card of the roster: a
-  pixel-art portrait and a playable card, drawn and balanced with the buyer by
-  e-mail.
+- **a founder card of your own, €27.** The last card of the roster, and a
+  mock card with the player's name after a win: a pixel-art portrait and a
+  playable card, drawn and balanced with the buyer by e-mail. There are ten,
+  ever (`FOUNDER_SEATS` in `src/lib/site.ts`). The script puts that limit on
+  the Payment Link, so Stripe stops selling at ten, and the game shows the
+  seats left from the paid checkouts, read through `/api/founder-seats` at
+  most once a minute. When Stripe cannot say, the game shows no count.
 
 Stripe is added to the Vercel project from the Marketplace, and the links are
 made by a script:

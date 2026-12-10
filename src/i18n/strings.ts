@@ -145,6 +145,22 @@ export const UI = {
     fr: "Trois kebabs, une seule fois. On t'écrit par e-mail pour la dessiner avec toi.",
     en: "Three kebabs, once. We e-mail you to draw it with you.",
   },
+  /** Founder cards still for sale, as Stripe counts them. */
+  seatsLeft: (left: number, total: number): L =>
+    left === 1
+      ? { fr: `La dernière place sur ${total}`, en: `The last seat of ${total}` }
+      : { fr: `Plus que ${left} places sur ${total}`, en: `${left} of ${total} seats left` },
+  seatsGone: (total: number): L => ({
+    fr: `Les ${total} places sont prises.`,
+    en: `All ${total} seats are taken.`,
+  }),
+  /** The mock card's name until the player types theirs. */
+  customYou: { fr: "@toi", en: "@you" },
+  /** After a win: the next founder on the roster could be the player. */
+  founderOffer: {
+    fr: "Tu as gagné avec la carte de quelqu'un d'autre. La prochaine du jeu peut être la tienne.",
+    en: "You won with someone else's card. The next one in the game can be yours.",
+  },
   back: { fr: "Retour", en: "Back" },
   home: { fr: "Retour à l'accueil", en: "Back to home" },
 

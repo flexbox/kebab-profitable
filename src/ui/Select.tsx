@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { CHARACTERS, idea } from "@/game";
 import type { CharacterId } from "@/game/types";
 import { UI } from "@/i18n/strings";
-import { FOUNDER_LINK } from "@/lib/site";
 import { music } from "@/lib/sound";
 import { Controls, Footer, type ChromeProps } from "./Chrome";
+import { FounderBuy, SeatsLeft, useFounderSeats } from "./founder";
 import { useLang } from "./lang";
 import { Handle, Portrait } from "./Portrait";
 
@@ -28,7 +28,8 @@ export function Select({
   /** A first run: one founder is marked as the easy start. */
   newcomer: boolean;
 } & ChromeProps) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
+  const seats = useFounderSeats();
   // The roster has its own tune, for as long as it is on screen.
   useEffect(() => {
     music.play("select");
@@ -117,20 +118,8 @@ export function Select({
                 </dt>
               </div>
             </dl>
-            {FOUNDER_LINK && (
-              <>
-                <a
-                  className="btn"
-                  href={`${FOUNDER_LINK}?locale=${lang}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t(UI.customBuy)}
-                  <span className="sr-only"> {t(UI.newTab)}</span>
-                </a>
-                <p className="muted who-terms">{t(UI.customTerms)}</p>
-              </>
-            )}
+            <SeatsLeft seats={seats} />
+            <FounderBuy seats={seats} />
           </li>
         </ul>
       </main>

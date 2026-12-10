@@ -1001,6 +1001,25 @@ button {
   text-wrap: pretty;
 }
 
+/* Founder cards left, right above the button that sells one. */
+.seats {
+  margin: 0;
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.seats-gone {
+  color: var(--color-text-muted);
+}
+
+.who .seats {
+  margin-block-start: auto;
+}
+
+.who .seats + .btn {
+  margin-block-start: 0;
+}
+
 .traits {
   margin: 0;
   display: grid;
@@ -2206,6 +2225,48 @@ button {
   max-width: 60ch;
 }
 
+/* After a win: the card the player would get, drawn like an empty seat of
+   the roster, beside what it is and how many are left. The two stack on a
+   phone. */
+.end-founder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--color-bg-raised);
+  border-radius: var(--r-card);
+}
+
+.founder-mock {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px dashed var(--color-border-control);
+  border-radius: var(--r-card);
+}
+
+.founder-mock h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.founder-pitch {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.founder-pitch p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
 /* The offer is about the kebab, so it takes the kebab's colour. */
 .end .end-kebab {
   box-shadow: 0 0 0 1px var(--color-brand);
@@ -2245,6 +2306,7 @@ button {
 .end-kebab,
 .end > .submit,
 .end-share,
+.end-founder,
 .end-actions,
 .end-board {
   animation: fade-in 300ms ease-out both;
@@ -2256,6 +2318,7 @@ button {
   .end-kebab,
   .end > .submit,
   .end-share,
+  .end-founder,
   .end-actions,
   .end-board {
     animation-name: fade-in-up;
@@ -2277,6 +2340,10 @@ button {
 
 .end-share {
   animation-delay: 400ms;
+}
+
+.end-founder {
+  animation-delay: 450ms;
 }
 
 .end-actions {

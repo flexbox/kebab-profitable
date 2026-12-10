@@ -50,6 +50,8 @@ const ITEMS = [
     // Straight to the Notion form that asks for the photo, the perk and the
     // flaw, and files each answer in the founder-card database.
     redirect: "https://flexbox.notion.site/431f478bcb8c8178b24ad4a924873385",
+    // Ten cards ever, Patrick's included: FOUNDER_SEATS in src/lib/site.ts.
+    seats: 10,
   },
 ];
 
@@ -106,9 +108,36 @@ async function link(item, priceId, existing) {
   });
 }
 
+/**
+ * Stops the link selling once `seats` cards are sold, counting the sales made
+ * before it had a limit. Stripe stops at its own count of completed sessions,
+ * which may leave those out, so the limit is moved by the difference.
+ */
+async function limit(item, l) {
+  const sessions = await stripe("GET", "checkout/sessions", {
+    payment_link: l.id,
+    status: "complete",
+    limit: 100,
+  });
+  const sold = sessions.data.filter((s) => s.payment_status !== "unpaid").length;
+  if (sold >= item.seats) {
+    await stripe("POST", `payment_links/${l.id}`, { active: false });
+    console.log(`      ${sold} sold: all ${item.seats} seats taken, the link no longer sells`);
+    return;
+  }
+  const set = (n) =>
+    stripe("POST", `payment_links/${l.id}`, { restrictions: { completed_sessions: { limit: n } } });
+  let updated = await set(item.seats);
+  const counted = updated.restrictions?.completed_sessions?.count ?? 0;
+  if (counted !== sold) updated = await set(Math.max(1, item.seats - sold + counted));
+  const { count, limit: max } = updated.restrictions.completed_sessions;
+  console.log(`      ${sold} sold, ${item.seats - sold} left: Stripe stops at ${max} (counts ${count})`);
+}
+
 const existing = (await stripe("GET", "payment_links", { active: true, limit: 100 })).data;
 for (const item of ITEMS) {
   const p = await price(item);
   const l = await link(item, p.id, existing);
   console.log(`${l.livemode ? "LIVE" : "TEST"}  ${item.env}=${l.url}`);
+  if (item.seats) await limit(item, l);
 }

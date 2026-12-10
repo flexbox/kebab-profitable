@@ -12,6 +12,7 @@ import { postOnX, shareUrl, winPath } from "@/lib/share";
 import { store } from "@/lib/storage";
 import { track } from "@/lib/track";
 import { dareResult, useDare } from "./dare";
+import { FounderOffer } from "./founder";
 import { useLang } from "./lang";
 import { Leaderboard } from "./Leaderboard";
 import { Portrait } from "./Portrait";
@@ -255,6 +256,9 @@ export function End({
           </section>
         )}
 
+
+        {/* A win is when people most want to be in the game: the card they would get. */}
+        {won && <FounderOffer name={sent.status === "done" ? sent.pseudo : pseudo} />}
 
         <div className="end-actions">
           {/* One filled button: playing again after a lost run. */}
