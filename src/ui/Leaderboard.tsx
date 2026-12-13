@@ -17,10 +17,11 @@ function weekday(seed: string, lang: string): string {
   }).format(new Date(`${seed}T12:00:00Z`));
 }
 
-type Tab = "week" | "allTime";
+export type Tab = "week" | "allTime";
 const TABS: Tab[] = ["week", "allTime"];
 
-function Rows({ rows, tab, me }: { rows: ScoreEntry[]; tab: Tab; me: string | null }) {
+/** One board as a table. `me` is the name key to highlight, if any. */
+export function Rows({ rows, tab, me }: { rows: ScoreEntry[]; tab: Tab; me: string | null }) {
   const { t, euro, lang } = useLang();
   if (rows.length === 0) return <p className="muted">{t(UI.noScores)}</p>;
   return (

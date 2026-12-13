@@ -105,7 +105,7 @@ without it.
 
 The picture a link to the game is shared with is painted the same way, as the
 scene `og`: 200 by 105, exported six times larger to
-`src/app/opengraph-image.png`.
+`public/opengraph-image.png`.
 
 A saved win is shared with a picture of its own. The X post links to
 `/v/fr/2026-11-19/flexbox/44`: the game, under a picture with the founder who

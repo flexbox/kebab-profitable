@@ -16,17 +16,30 @@ interface LangValue {
 
 const LangContext = createContext<LangValue | null>(null);
 
-export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fr");
+/**
+ * Search engines render the page with an English browser. Switching them to
+ * English would make / a copy of /en: they keep the French they were served.
+ */
+const isCrawler = () => /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent);
 
-  // The first render matches the server (French); the stored or browser
-  // language is applied right after mount.
+/**
+ * `lang` is the page's own language, when its address has one (/en, /cartes):
+ * the page keeps it. Without it (/, share links, 404), the page is served in
+ * French and then follows the stored or the browser's language.
+ */
+export function LangProvider({ lang: fixed, children }: { lang?: Lang; children: React.ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(fixed ?? "fr");
+
+  // The first render matches the server; the stored or browser language is
+  // applied right after mount.
   useEffect(() => {
+    if (fixed) return;
     const saved = store.lang();
+    if (!saved && isCrawler()) return;
     const detected: Lang = navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLangState(saved ?? detected);
-  }, []);
+  }, [fixed]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

@@ -1,6 +1,8 @@
+import type { Lang } from "@/game/types";
+
 /**
  * What the game says about itself to search engines, link previews and the
- * home screen. The words are French first, as the page is rendered in French.
+ * home screen. French at /, English at /en.
  */
 export const SITE_URL = "https://kebab.weshipit.today";
 
@@ -12,6 +14,33 @@ export const SITE_TITLE = "Kebab Profitable : le jeu de gestion de l'indie hacke
 /** About 155 characters, so a search result shows all of it. */
 export const SITE_DESCRIPTION =
   "Jeu gratuit dans le navigateur : tu quittes ton CDI avec 1 500 €, tu codes, tu shippes, tu postes. Objectif : 270 € de MRR, le prix d'un kebab par jour.";
+
+/** The same two, for the English home page at /en. */
+export const SITE_TITLE_EN = "Kebab Profitable: the indie hacker management game";
+
+export const SITE_DESCRIPTION_EN =
+  "A free browser game: quit your job with €1,500, then code, ship and post. The goal: €270 of MRR, the price of a kebab a day.";
+
+/**
+ * Every page that search engines should find, in both languages. French sits
+ * at the root, as the game was French first; English sits under /en.
+ */
+export const PATHS = {
+  home: { fr: "/", en: "/en" },
+  cards: { fr: "/cartes", en: "/en/cards" },
+  board: { fr: "/classement", en: "/en/leaderboard" },
+} as const satisfies Record<string, Record<Lang, string>>;
+
+export type Page = keyof typeof PATHS;
+
+/**
+ * A page's own address and its twin in the other language, as metadata:
+ * the canonical link and the hreflang links. French is the default.
+ */
+export function alternates(page: Page, lang: Lang) {
+  const { fr, en } = PATHS[page];
+  return { canonical: PATHS[page][lang], languages: { fr, en, "x-default": fr } };
+}
 
 export const NAVY = "#0e2439";
 

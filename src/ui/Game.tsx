@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apply, createRun } from "@/game";
-import type { CharacterId, GameState, Move } from "@/game/types";
+import type { CharacterId, GameState, Lang, Move } from "@/game/types";
 import { pseudoKey } from "@/lib/pseudo";
 import { seedFor } from "@/lib/seed";
 import { isChannel } from "@/lib/share";
@@ -238,10 +238,13 @@ function GameInner({ dare: offered }: { dare: Dare | null }) {
   );
 }
 
-/** The game. On a shared win's page it carries that win, as a dare. */
-export function Game({ dare = null }: { dare?: Dare | null }) {
+/**
+ * The game. On a shared win's page it carries that win, as a dare. `lang` is
+ * set on a page whose address has a language (/en).
+ */
+export function Game({ dare = null, lang }: { dare?: Dare | null; lang?: Lang }) {
   return (
-    <LangProvider>
+    <LangProvider lang={lang}>
       <GameInner dare={dare} />
     </LangProvider>
   );

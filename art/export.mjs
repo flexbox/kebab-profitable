@@ -164,7 +164,7 @@ function place(under, top, x, y) {
 }
 
 const sitePicture = enlarge(readPng(join(out, "scenes", "og.png")), SHARE_SCALE);
-writePng(join(here, "..", "src", "app", "opengraph-image.png"), sitePicture);
+writePng(join(here, "..", "public", "opengraph-image.png"), sitePicture);
 files++;
 
 // The picture a win is shared with, one for each founder: the founder who won

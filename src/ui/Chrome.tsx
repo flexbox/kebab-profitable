@@ -16,9 +16,12 @@ import {
   SegmentedControlItem,
 } from "@ui-sdk/react/segmented-control";
 import { Toggle } from "@ui-sdk/react/toggle";
+import Link from "next/link";
 import icon from "@/app/icon.svg";
 import type { Lang } from "@/game/types";
+import { PAGES } from "@/i18n/pages";
 import { UI } from "@/i18n/strings";
+import { PATHS } from "@/lib/site";
 import { useLang } from "./lang";
 
 export interface ChromeProps {
@@ -143,9 +146,17 @@ export function GiveUp({
 }
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <footer className="footer">
+      {/* The pages around the game, in the language on screen. */}
+      <nav aria-label={t(PAGES.nav.label)}>
+        <p className="footer-nav">
+          <Link href={PATHS.cards[lang]}>{t(PAGES.nav.cards)}</Link>
+          {" · "}
+          <Link href={PATHS.board[lang]}>{t(PAGES.nav.board)}</Link>
+        </p>
+      </nav>
       <p>{t(UI.disclaimer)}</p>
       <p>
         {t(UI.madeBy)}{" "}
