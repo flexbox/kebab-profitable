@@ -1,11 +1,16 @@
 import type { L } from "@/game/types";
 
-/** Text of the pages around the game: the cards and the leaderboard. */
+/**
+ * Text of the pages around the game: the cards and the leaderboard. The
+ * article "Post or code?" keeps its words in src/ui/StudyPage.tsx, next to
+ * the numbers they quote.
+ */
 export const PAGES = {
   nav: {
     play: { fr: "Jouer", en: "Play" },
     cards: { fr: "Les cartes", en: "The cards" },
     board: { fr: "Classement", en: "Leaderboard" },
+    study: { fr: "Poster ou coder ?", en: "Post or code?" },
     label: { fr: "Pages du jeu", en: "Game pages" },
     /** The link to the same page in the other language, in that language. */
     other: { fr: "English", en: "Français" },

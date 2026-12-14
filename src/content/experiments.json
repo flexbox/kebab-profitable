@@ -1,0 +1,90 @@
+{
+  "measured": "2026-12-14",
+  "founders": 6,
+  "seedsPerFounder": 400,
+  "maxDays": 240,
+  "checkDay": 30,
+  "lines": {
+    "expert": {
+      "runs": 2400,
+      "win": 91,
+      "broke": 9,
+      "medianWinDay": 40,
+      "audienceDay30": 1538,
+      "mrrDay30": 108,
+      "postShare": 86
+    },
+    "posts75": {
+      "runs": 2400,
+      "win": 86,
+      "broke": 14,
+      "medianWinDay": 43,
+      "audienceDay30": 900,
+      "mrrDay30": 96,
+      "postShare": 66
+    },
+    "posts50": {
+      "runs": 2400,
+      "win": 64,
+      "broke": 36,
+      "medianWinDay": 48,
+      "audienceDay30": 530,
+      "mrrDay30": 72,
+      "postShare": 45
+    },
+    "posts25": {
+      "runs": 2400,
+      "win": 23,
+      "broke": 77,
+      "medianWinDay": 51,
+      "audienceDay30": 289,
+      "mrrDay30": 48,
+      "postShare": 23
+    },
+    "neverPosts": {
+      "runs": 2400,
+      "win": 5,
+      "broke": 95,
+      "medianWinDay": 44,
+      "audienceDay30": 135,
+      "mrrDay30": 30,
+      "postShare": 0
+    },
+    "neverCodesAfterLaunch": {
+      "runs": 2400,
+      "win": 87,
+      "broke": 13,
+      "medianWinDay": 41,
+      "audienceDay30": 2149,
+      "mrrDay30": 98,
+      "postShare": 95
+    },
+    "neverPivots": {
+      "runs": 2400,
+      "win": 84,
+      "broke": 16,
+      "medianWinDay": 42,
+      "audienceDay30": 2089,
+      "mrrDay30": 81,
+      "postShare": 91
+    },
+    "newcomer": {
+      "runs": 2400,
+      "win": 26,
+      "broke": 74,
+      "medianWinDay": 56,
+      "audienceDay30": 374,
+      "mrrDay30": 42,
+      "postShare": 36
+    },
+    "random": {
+      "runs": 2400,
+      "win": 21,
+      "broke": 79,
+      "medianWinDay": 59,
+      "audienceDay30": 458,
+      "mrrDay30": 25,
+      "postShare": 50
+    }
+  }
+}

@@ -6,6 +6,7 @@
 - Play in English: https://kebab.weshipit.today/en
 - Every card (playable founders, guests and their advice): https://kebab.weshipit.today/en/cards (French: /cartes)
 - Leaderboard: https://kebab.weshipit.today/en/leaderboard (French: /classement)
+- Post or code? What 21,600 simulated runs of the game say about building in public: https://kebab.weshipit.today/en/post-or-code (French: /poster-ou-coder)
 - No account and no download. The current run is saved in the browser.
 - Everyone plays the same run each day (a daily seed, Paris time), and wins go on a daily and an all-time leaderboard.
 - A good player is kebab profitable in about 40 game days, some 180 clicks.

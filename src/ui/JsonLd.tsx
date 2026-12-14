@@ -104,3 +104,28 @@ export function JsonLd({ data }: { data: object }) {
     />
   );
 }
+
+/** An article about the game, with its date: the page, plus the article on it. */
+export function articleGraph(lang: Lang, path: string, headline: string, description: string, date: string) {
+  const page = pageGraph(lang, path, headline);
+  return {
+    ...page,
+    "@graph": [
+      ...page["@graph"],
+      {
+        "@type": "Article",
+        "@id": `${SITE_URL}${path}#article`,
+        headline,
+        description,
+        inLanguage: lang,
+        datePublished: date,
+        dateModified: date,
+        image: `${SITE_URL}/opengraph-image.png`,
+        mainEntityOfPage: { "@id": `${SITE_URL}${path}` },
+        about: { "@id": game },
+        author: { "@id": meetup },
+        publisher: { "@id": meetup },
+      },
+    ],
+  };
+}

@@ -155,6 +155,8 @@ export function Footer() {
           <Link href={PATHS.cards[lang]}>{t(PAGES.nav.cards)}</Link>
           {" · "}
           <Link href={PATHS.board[lang]}>{t(PAGES.nav.board)}</Link>
+          {" · "}
+          <Link href={PATHS.study[lang]}>{t(PAGES.nav.study)}</Link>
         </p>
       </nav>
       <p>{t(UI.disclaimer)}</p>

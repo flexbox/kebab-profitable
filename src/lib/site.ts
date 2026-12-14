@@ -29,6 +29,7 @@ export const PATHS = {
   home: { fr: "/", en: "/en" },
   cards: { fr: "/cartes", en: "/en/cards" },
   board: { fr: "/classement", en: "/en/leaderboard" },
+  study: { fr: "/poster-ou-coder", en: "/en/post-or-code" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type Page = keyof typeof PATHS;

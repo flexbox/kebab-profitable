@@ -6,7 +6,7 @@ import { PATHS, SITE_URL } from "@/lib/site";
  * its twin. Share links are left out, as they are noindex.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const often = { home: "daily", cards: "weekly", board: "daily" } as const;
+  const often = { home: "daily", cards: "weekly", board: "daily", study: "monthly" } as const;
   return Object.entries(PATHS).flatMap(([page, paths]) => {
     const languages = { fr: `${SITE_URL}${paths.fr}`, en: `${SITE_URL}${paths.en}` };
     return Object.values(languages).map((url) => ({

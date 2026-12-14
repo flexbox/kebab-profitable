@@ -13,7 +13,7 @@
 
 **What it does:** You play a member of Indie Hackers Lille who has just signed a rupture conventionnelle: €1,500, a studio in Lille, a kebab shop downstairs. Each day has three slots (code, ship, post, reach out, support, freelance, rest, pivot, apéro), a lunch to pick, and rent plus 22% URSSAF at month-end. Everyone plays the same seeded run each day, and winning runs go on a weekly and an all-time leaderboard that the server replays before ranking.
 
-**What it teaches (the point of the game):** how an indie hacker actually works. The lesson the balance is built around: talk about what you build, don't only build it. The same expert run wins 96 times in 100 when it posts and 9 in 100 when it codes instead (2,000 simulated runs, measured 2026-11-20; re-run `npx tsx video/scripts/claims.ts` before citing, the balance has moved since).
+**What it teaches (the point of the game):** how an indie hacker actually works. The lesson the balance is built around: talk about what you build, don't only build it. The same expert run wins 91 times in 100 when it posts and 5 in 100 when it codes instead (2,400 simulated runs, measured 2026-12-14; re-run `bun run experiments` before citing, it writes src/content/experiments.json, which the article at /en/post-or-code reads).
 
 **Product category:** Parody management game / startup simulator. On Product Hunt: Games. In search (FR): "jeu de gestion indie hacker".
 
@@ -172,7 +172,7 @@ Extracted from copy already in the game, not from adjectives.
 **Metrics (checked 2026-11-26 unless dated):**
 - 7 players on the all-time board. Best run: 36 days, by Karl and by flexbox (the author). One player took 14 attempts at a day's run to get on it.
 - Simulation, 400 runs per founder: an expert wins 92 to 99% of runs in a median 41 to 46 days; the sim's newcomer bot wins 25 to 37%.
-- Posting or not: 96% against 9% (2026-11-20, see Product Overview).
+- Posting or not: 91% against 5% (2026-12-14, see Product Overview and /en/post-or-code).
 - 28 people going to apéro #50.
 - Content: 5 playable founders, 13 cameos, 30 ideas, 32 events, 18 urgent cards, some 120 lines for Chef.
 - GitHub: 0 stars, 0 forks.
