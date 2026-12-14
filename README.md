@@ -4,6 +4,7 @@ A small parody management game about indie hacking, made for
 [Indie Hackers Lille](https://luma.com/indiehackerslille).
 
 **Play it: https://kebab.weshipit.today**
+(also on itch.io: https://flexbox.itch.io/kebab-profitable)
 
 **Post or code?** The game's strongest scripted player gets kebab profitable
 in 91 runs in 100 when it posts about what it builds, and in 5 when it codes

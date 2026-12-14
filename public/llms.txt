@@ -4,6 +4,7 @@
 
 - Play in French: https://kebab.weshipit.today/
 - Play in English: https://kebab.weshipit.today/en
+- Also on itch.io, played in the browser: https://flexbox.itch.io/kebab-profitable
 - Every card (playable founders, guests and their advice): https://kebab.weshipit.today/en/cards (French: /cartes)
 - Leaderboard: https://kebab.weshipit.today/en/leaderboard (French: /classement)
 - Post or code? What 21,600 simulated runs of the game say about building in public: https://kebab.weshipit.today/en/post-or-code (French: /poster-ou-coder)
