@@ -5,6 +5,12 @@ A small parody management game about indie hacking, made for
 
 **Play it: https://kebab.weshipit.today**
 
+**Post or code?** The game's strongest scripted player gets kebab profitable
+in 91 runs in 100 when it posts about what it builds, and in 5 when it codes
+instead. The experiment, 21,600 simulated runs, and what it does not prove:
+[kebab.weshipit.today/en/post-or-code](https://kebab.weshipit.today/en/post-or-code)
+(in French: [/poster-ou-coder](https://kebab.weshipit.today/poster-ou-coder)).
+
 You have just signed your *rupture conventionnelle*. You have €1,500, a studio
 in Lille, a kebab shop downstairs and one goal: **€270 of MRR**, the price of
 a kebab a day. Run out of cash and it's *retour au CDI*.
@@ -81,6 +87,7 @@ bun install
 bun dev         # http://localhost:3000
 bun run test    # rules engine tests (vitest; plain `bun test` runs Bun's own runner)
 bun sim         # balance report: win rates per character
+bun run experiments  # the numbers of the article "Post or code?"
 bun art         # redraw the pixel art (see below)
 bun audio       # re-render the sounds and the music (see below)
 ```
