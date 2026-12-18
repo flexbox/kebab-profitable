@@ -1883,6 +1883,7 @@ include("bar.px.js")
 include("triplex.px.js")
 // And the page that is not there: your building, with a light going.
 include("lost.px.js")
+include("council.px.js")
 
 sheet(
   "sprites",
