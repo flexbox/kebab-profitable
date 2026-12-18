@@ -1,7 +1,6 @@
-// The council, for the build-in-public update: a night in the kebab shop, the
-// chairs pushed back, a fire on the tiles with a spit turning over it, and four
-// marketers around it, built like the founders. Chef keeps to his counter, by
-// the other spit. Each one says one word, then Chef points at his slate: ten
+// The council, for the build-in-public update: after closing time in the kebab
+// shop, four marketers around a round table, built like the founders, under
+// the one light left on. Chef keeps to his counter, by the spit. Each one says one word, then Chef points at his slate: ten
 // seats at the table, three taken.
 //
 // The four are affectionate caricatures of public figures, drawn from their
@@ -12,7 +11,7 @@ const CW = 256
 const CH = 144
 const CT = 4 // rows left above each head, for a toque or a cap
 const COUNCIL_FLOOR = 70
-const FIRE = { x: 120, y: 106 }
+const TABLE = { x: 120, y: 104, rx: 34, ry: 10 }
 const SPIT_LIGHT = { x: 214, y: 42 }
 const MENU = { x: 84, y: 4, w: 88, h: 58 }
 const SEATS_TAKEN = 3
@@ -93,7 +92,7 @@ const COUNCIL_PEOPLE = {
   },
   // Bald, round red-brown glasses, a grey suit, a striped shirt and a purple tie.
   godin: {
-    pose: FRONT,
+    pose: SEATED,
     colors: { H: "#ecb89c", I: "#f8d4bc", Y: "#cc957a", K: "#ecb89c", L: "#f8d4bc", Z: "#cc957a", C: "#585c66", c: "#3e414a", D: "#71757f", Q: "#585c66", U: "#3e414a", q: "#71757f", g: "#8a3a2a", W: "#dce4ec", t: "#7a3ab0", m: "#8a4a3a" },
     worn: [
       grid(2, CT + 5, "gggg..gggg\ng..gggg..g\ng..g..g..g\ngggg..gggg"),
@@ -224,44 +223,34 @@ function paintSpit(c, f) {
   c.rect(206, 58, 16, 3, SC.steel)
 }
 
-/** The fire on the tiles: a ring of bricks, the coals, the flames, and a spit across. */
-function paintFire(c, f) {
-  const { x, y } = FIRE
-  c.ellipse(x, y + 4, 16, 5, "#4a3a34")
-  c.ellipse(x, y + 3, 13, 4, "#2a1c18")
-  for (let i = -12; i <= 12; i += 4) c.rect(x + i - 1, y + 1 + Math.round(Math.abs(i) / 6), 3, 2, (i / 4 + f) % 3 ? "#e0583f" : "#ffb04a")
-  // The flames: three tongues, each leaning and growing on its own beat.
-  const tongues = [[-6, 12, 0], [0, 18, 2], [6, 11, 4]]
-  for (const [dx, tall, off] of tongues) {
-    const k = ((f + off) / 6) * Math.PI * 2
-    const top = Math.round(tall + Math.sin(k) * 3)
-    const lean = Math.round(Math.sin(k * 0.5) * 2)
-    c.poly([x + dx - 4, y + 2, x + dx + lean, y + 2 - top, x + dx + 4, y + 2], "#e8502e")
-    c.poly([x + dx - 2, y + 2, x + dx + lean, y + 2 - Math.round(top * 0.65), x + dx + 2, y + 2], "#ffb04a")
-    c.poly([x + dx - 1, y + 2, x + dx + lean, y + 2 - Math.round(top * 0.3), x + dx + 1, y + 2], "#fff2c0")
+/** The round table: a pedestal, the top, and what is on it. */
+function paintRoundTable(c) {
+  const { x, y, rx, ry } = TABLE
+  c.rect(x - 3, y + 4, 7, 22, SC.woodDark)
+  c.ellipse(x, y + 26, 12, 3, SC.woodDark)
+  c.ellipse(x, y + 3, rx, ry, SC.woodDark)
+  c.ellipse(x, y, rx, ry, SC.wood)
+  c.ellipse(x - 4, y - 2, rx - 8, ry - 4, "#9a7452")
+  // A kebab in its paper at each place, a can, and a laptop open in the middle.
+  for (const [dx, dy] of [[-24, 1], [-10, -5], [8, -5], [22, 1]]) {
+    c.rect(x + dx - 3, y + dy, 7, 4, "#f4eedd")
+    c.rect(x + dx - 2, y + dy - 1, 5, 2, SC.meat)
+    c.px(x + dx, y + dy - 2, "#5fa04a")
   }
-  // The spit: two forked stakes, a rod, and the meat turning on it.
-  for (const sx of [x - 20, x + 20]) {
-    c.vline(sx, y - 14, 18, SC.woodDark)
-    c.px(sx - 1, y - 15, SC.woodDark)
-    c.px(sx + 1, y - 15, SC.woodDark)
-  }
-  c.hline(x - 22, y - 14, 45, SC.steelDark)
-  // Chunks of meat, onion and pepper, turning: the light side moves along.
-  const CHUNKS = [SC.meat, "#e8e2d0", SC.meat, "#c0432f", SC.meat, "#e8e2d0", SC.meat]
-  CHUNKS.forEach((col, i) => {
-    const cx = x - 12 + i * 4
-    c.rect(cx - 1, y - 17, 4, 6, col)
-    if ((i + f) % 3 === 0) c.vline(cx, y - 16, 4, col === SC.meat ? SC.meatLight : "#fffaf0")
-  })
+  c.rect(x + 14, y + 4, 3, 4, "#c0432f")
+  c.rect(x - 18, y + 5, 3, 4, "#4c8ac8")
+  c.rect(x - 8, y - 1, 16, 9, "#3a3e48")
+  c.rect(x - 7, y, 14, 7, "#8fb4c0")
+  c.text(x, y + 1, "3/10", "#26332f", { align: "c" })
+  c.rect(x - 9, y + 8, 18, 3, "#6e767c")
 }
 
 // Where everyone sits or stands: [figure, x, y of the feet, seat].
 const COUNCIL_PLACES = {
-  godin: { x: 30, feet: 96 },
-  halbert: { x: 66, feet: 118, seat: "crate" },
-  hormozi: { x: 86, feet: 140, seat: "bucket" },
-  sutherland: { x: 148, feet: 122, seat: "chair" },
+  godin: { x: 96, feet: 98, seat: "chair" },
+  sutherland: { x: 130, feet: 98, seat: "chair" },
+  halbert: { x: 70, feet: 112, seat: "chair" },
+  hormozi: { x: 156, feet: 112, seat: "chair" },
 }
 function paintSeat(c, kind, x, feet) {
   if (kind === "crate") {
@@ -273,6 +262,8 @@ function paintSeat(c, kind, x, feet) {
     c.hline(x, feet - 9, 16, "#b8b0a0")
     c.text(x + 8, feet - 6, "SAUCE", "#c0432f", { align: "c" })
   } else {
+    c.rect(x, feet - 34, 16, 16, "#c0432f")
+    c.rect(x + 2, feet - 32, 12, 2, "#d65a44")
     c.rect(x - 1, feet - 10, 18, 3, "#c0432f")
     c.vline(x, feet - 7, 8, "#8c2c22")
     c.vline(x + 15, feet - 7, 8, "#8c2c22")
@@ -293,21 +284,20 @@ function paintTable(c) {
   }
 }
 
-/** One frame lit by the fire and the heater: everything else falls into the night. */
+/** One frame lit by the light over the table and the heater: the rest of the shop is dark. */
 function lightUp(c, f) {
-  const flicker = Math.sin((f / 6) * Math.PI * 2) * 3 + Math.sin((f / 4) * Math.PI * 2) * 2
-  const reach = 84 + flicker
+  const reach = 96
   const memo = new Map()
   for (let y = 0; y < CH; y++) {
     for (let x = 0; x < CW; x++) {
       const v = c.get(x, y)
       if ((v & 255) === 0) continue
-      const dx = x - FIRE.x
-      const dy = (y - FIRE.y + 6) * 1.5
-      const fire = Math.max(0, 1 - Math.hypot(dx, dy) / reach)
+      const dx = x - TABLE.x
+      const dy = (y - TABLE.y + 14) * 1.4
+      const lamp = Math.max(0, 1 - Math.hypot(dx, dy) / reach)
       const spit = Math.max(0, 1 - Math.hypot(x - SPIT_LIGHT.x, (y - SPIT_LIGHT.y) * 1.2) / 46) * 0.8
       const window = x > 11 && x < 67 && y > 11 && y < 51 ? 0.2 : 0
-      let light = Math.min(1, 0.2 + fire * 1.2 + spit + window)
+      let light = Math.min(1, 0.4 + lamp * 1.1 + spit + window)
       // In steps, dithered across each step: light the way pixel art draws it.
       const q = light * 5
       const step = Math.floor(q) + (dithered(x, y, q - Math.floor(q)) ? 1 : 0)
@@ -366,28 +356,16 @@ anim("council", { w: CW, h: CH, frames: COUNCIL_FRAMES, fps: 25 / 3 }, (c) => {
   c.stamp(`council_chef_${speaking("chef") ? 1 : 0}`, CHEF_AT.x, CHEF_AT.top)
   paintCounter(c)
   paintTable(c)
-  // From the back of the room to the front, so nearer people cover farther ones.
+  // From the back of the room to the front, so nearer people cover farther
+  // ones, and the table over everyone's knees.
   const order = Object.entries(COUNCIL_PLACES).sort((a, b) => a[1].feet - b[1].feet)
-  let fireDrawn = false
   for (const [who, at] of order) {
-    if (!fireDrawn && at.feet > FIRE.y + 8) {
-      paintFire(c, f)
-      fireDrawn = true
-    }
     const tall = rows(COUNCIL_PEOPLE[who].pose).length + CT + 2
     if (at.seat) paintSeat(c, at.seat, at.x, at.feet)
     c.stamp(`council_${who}_${speaking(who) ? 1 : 0}`, at.x, at.feet - tall + (at.seat ? -6 : 0))
   }
-  if (!fireDrawn) paintFire(c, f)
+  paintRoundTable(c)
   lightUp(c, f)
-  // Sparks rising from the fire, after the light: they are the light.
-  for (let i = 0; i < 7; i++) {
-    const life = 18
-    const t = (f + i * 5) % life
-    const sx = FIRE.x + Math.round(Math.sin(i * 2.3 + t * 0.35) * (3 + t * 0.4)) + (i % 3) - 1
-    const sy = FIRE.y - 16 - Math.round(t * 2.6)
-    if (t < life - 2) c.px(sx, sy, t < 8 ? "#ffe08a" : "#ff8a3a")
-  }
   if (turn) {
     const at = turn.who === "chef" ? { x: CHEF_AT.x + 8, top: CHEF_AT.top } : null
     let cx, top
